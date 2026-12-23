@@ -31,6 +31,7 @@ jobs:
         run: ./gradlew detekt
 
       - name: Build APK
+        if: always()
         run: ./gradlew assembleDebug
 
       # R8 can break JNI-reached code without failing the build; the check
