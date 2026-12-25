@@ -49,6 +49,8 @@ object EdgeTtsProtocol {
     // the films. Both names checked against Edge's published voice list.
     const val VOICE_RU = "ru-RU-SvetlanaNeural"
     const val VOICE_EN = "en-IE-EmilyNeural"
+    const val VOICE_UR = "ur-PK-UzmaNeural"
+    
 
     /**
      * The v2 token ([EdgeTtsToken]) of (Windows "ticks" floored to a
@@ -136,6 +138,6 @@ object EdgeTtsProtocol {
     fun detectVoice(text: String): String {
         val cyrillic = text.count { it in 'Ѐ'..'ӿ' }
         val latin = text.count { it in 'A'..'Z' || it in 'a'..'z' }
-        return if (cyrillic > latin) VOICE_RU else VOICE_EN
+       if (text.any { it in '\u0600'..'\u06FF' }) return VOICE_UR; return if (cyrillic > latin) VOICE_RU else VOICE_EN
     }
 }
