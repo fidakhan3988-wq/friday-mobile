@@ -1,0 +1,5 @@
+SAB "Сейчас в ${f.place} ${Say.deg(n.temperature)}" ||| "${f.place} میں ابھی ${Say.deg(n.temperature)} ہے"
+SAB ", ощущается как ${Say.deg(it.toDouble())}" ||| "، محسوس ${Say.deg(it.toDouble())} جیسا ہوتا ہے"
+SAB ", $condition, ветер ${Say.wind(n.windKmh, true)}." ||| "، $condition، ہوا ${Say.wind(n.windKmh, true)} ہے۔"
+SAB "private const val KMH_PER_MS = 3.6" ||| "// wind is said in km/h now"
+SAB "Russian speakers think of wind in metres a second; English ones in km/h." ||| "Urdu and English both use km/h for wind."

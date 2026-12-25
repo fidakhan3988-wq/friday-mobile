@@ -61,9 +61,9 @@ object WeatherReport {
         val feels = n.feelsLike.roundToInt().let { if (it != n.temperature.roundToInt()) it else null }
         return buildString {
             if (russian) {
-                append("Сейчас в ${f.place} ${Say.deg(n.temperature)}")
-                feels?.let { append(", ощущается как ${Say.deg(it.toDouble())}") }
-                append(", $condition, ветер ${Say.wind(n.windKmh, true)}.")
+                append("${f.place} میں ابھی ${Say.deg(n.temperature)} ہے")
+                feels?.let { append("، محسوس ${Say.deg(it.toDouble())} جیسا ہوتا ہے") }
+                append("، $condition، ہوا ${Say.wind(n.windKmh, true)} ہے۔")
             } else {
                 append("It's ${Say.deg(n.temperature)} in ${f.place}")
                 feels?.let { append(", feels like ${Say.deg(it.toDouble())}") }
@@ -160,14 +160,11 @@ object WeatherReport {
 /** How numbers are said: degrees with a sign, wind in the units the listener thinks in, clock times. */
 internal object Say {
 
-    private const val KMH_PER_MS = 3.6
-
-
     fun deg(t: Double): String = t.roundToInt().let { if (it > 0) "+$it°" else "$it°" }
 
     fun range(lo: Double, hi: Double, russian: Boolean): String = when {
         lo.roundToInt() == hi.roundToInt() -> deg(lo)
-        russian -> "от ${Say.deg(lo)} до ${Say.deg(hi)}"
+        russian -> "${Say.deg(lo)} سے ${Say.deg(hi)} تک"
         else -> "${Say.deg(lo)} to ${Say.deg(hi)}"
     }
 
@@ -180,7 +177,7 @@ internal object Say {
     /** "14:00"; rain that lasts into the night ends "до полуночи", not "до 0:00". */
     fun clock(t: LocalDateTime, russian: Boolean): String = when {
         t.hour != 0 || t.minute != 0 -> "%d:%02d".format(t.hour, t.minute)
-        russian -> "полуночи"
+        russian -> "آدھی رات"
         else -> "midnight"
     }
 }
