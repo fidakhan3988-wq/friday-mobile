@@ -90,7 +90,7 @@ class TransferViewModel(
                 State.Failed(describe(e))
             } catch (e: Exception) {
                 Log.e(TAG, "Transfer failed: ${e.javaClass.simpleName}")
-                State.Failed(e.message ?: "Не получилось")
+                State.Failed(e.message ?: "نہیں ہو سکا")
             }
         }
     }

@@ -38,7 +38,7 @@ data class VoicePanel(
     val answer: String? = null,
     /** "Слышу вас" while the owner is speaking. */
     val hearing: Boolean = false,
-    /** Who answered: "команда" or "ИИ". */
+    /** Who answered: "команда" or "AI". */
     val source: String? = null,
     /** The owner called Friday (word, button) — not an announcement she made on her own. */
     val userInitiated: Boolean = true,

@@ -48,7 +48,7 @@ class SmsConfirmation(
     /** Holds the message and asks. */
     fun ask(name: String, number: String, text: String, russian: Boolean): String {
         draft = Draft(name, number, text, clock())
-        return if (russian) "Отправить SMS для «$name»: «$text»? Да или нет."
+        return if (russian) "«$name» کو SMS بھیجوں: «$text»؟ ہاں یا نہیں۔"
         else "Send an SMS to $name: \"$text\"? Yes or no."
     }
 
@@ -62,17 +62,17 @@ class SmsConfirmation(
         if (clock() - d.at > TTL_MS) return null
         return when (Confirmation.classify(text)) {
             Confirmation.Answer.YES -> report(line.send(d.number, d.text), d.name, russian)
-            Confirmation.Answer.NO -> if (russian) "Не отправляю." else "Not sending it."
+            Confirmation.Answer.NO -> if (russian) "نہیں بھیج رہی۔" else "Not sending it."
             Confirmation.Answer.OTHER -> null
         }
     }
 
     private fun report(result: SmsLine.Result, name: String, russian: Boolean): String = when (result) {
-        SmsLine.Result.Sent -> if (russian) "SMS для «$name» отправлено." else "SMS to $name sent."
+        SmsLine.Result.Sent -> if (russian) "«$name» کو SMS بھیج دیا۔" else "SMS to $name sent."
         is SmsLine.Result.Failed ->
-            if (russian) "SMS не ушло: ${result.reason}." else "The SMS didn't go: ${result.reason}."
+            if (russian) "SMS نہیں گیا: ${result.reason}۔" else "The SMS didn't go: ${result.reason}."
         SmsLine.Result.Unconfirmed ->
-            if (russian) "SMS передано телефону, но подтверждения отправки нет — проверьте в «Сообщениях»."
+            if (russian) "SMS فون کو دے دیا ہے، مگر بھیجنے کی تصدیق نہیں ملی۔ پیغام والی ایپ میں دیکھ لیں۔"
             else "The SMS was handed to the phone, but it didn't confirm sending — check Messages."
     }
 }

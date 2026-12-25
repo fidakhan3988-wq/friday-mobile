@@ -64,7 +64,7 @@ class VoiceInputManager(
                 return@launch
             }
 
-            transcriber.language = if ((prefDao.get("prefer_russian") ?: "true") == "true") "ru" else null
+            transcriber.language = "ur"
            transcriber.language = "ur"; // No speaker check here: pressing the mic button in the open app
             // is already proof of who is asking.
             val result = transcriber.recordAndTranscribe(apiKey)

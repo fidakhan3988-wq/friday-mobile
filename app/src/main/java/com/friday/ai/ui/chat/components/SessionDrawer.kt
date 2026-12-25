@@ -179,7 +179,7 @@ private fun relativeDay(timestamp: Long): String {
     val dayDiff = now.get(Calendar.DAY_OF_YEAR) - then.get(Calendar.DAY_OF_YEAR)
 
     return when {
-        sameYear && dayDiff == 0 -> "Сегодня"
+        sameYear && dayDiff == 0 -> "آج"
         sameYear && dayDiff == 1 -> "Вчера"
         sameYear && dayDiff in 2..4 -> "$dayDiff дня назад"
         sameYear && dayDiff in 5..6 -> "$dayDiff дней назад"

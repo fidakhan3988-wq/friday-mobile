@@ -70,7 +70,7 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
         RegexOption.IGNORE_CASE
     )
 
-    // Music. "трек"/"песн" are here as well as "музык" so "следующий трек"
+    // Music. "трек"/"песн" are here as well as "музык" so "اگلا ٹریک"
     // works without the user having to say the word music at all.
     private val musicNounPattern = Regex(
         "музык|трек|песн|плеер|music|track|song|плейлист", RegexOption.IGNORE_CASE
@@ -457,16 +457,16 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
             lower.matches(Regex(".*(?:включи звук|unmute|верни звук).*")) ->
                 CommandResult.DeviceControl(DeviceAction.UNMUTE)
 
-            mentionsVolume && (lower.contains("громче") || lower.contains("прибав") ||
+            mentionsVolume && (lower.contains("آواز بڑھاؤں گی") || lower.contains("прибав") ||
                 lower.contains("up") || lower.contains("увеличь")) ->
                 CommandResult.DeviceControl(DeviceAction.VOLUME_UP)
 
-            mentionsVolume && (lower.contains("тише") || lower.contains("убав") ||
+            mentionsVolume && (lower.contains("آواز گھٹاؤں گی") || lower.contains("убав") ||
                 lower.contains("down") || lower.contains("уменьш")) ->
                 CommandResult.DeviceControl(DeviceAction.VOLUME_DOWN)
 
-            lower.contains("громче") -> CommandResult.DeviceControl(DeviceAction.VOLUME_UP)
-            lower.contains("тише") -> CommandResult.DeviceControl(DeviceAction.VOLUME_DOWN)
+            lower.contains("آواز بڑھاؤں گی") -> CommandResult.DeviceControl(DeviceAction.VOLUME_UP)
+            lower.contains("آواز گھٹاؤں گی") -> CommandResult.DeviceControl(DeviceAction.VOLUME_DOWN)
 
             lower.matches(Regex(".*(?:не беспокоить|режим тишины|do not disturb|dnd).*")) ->
                 if (lower.contains("выключ") || lower.contains("off") || lower.contains("отключ")) {

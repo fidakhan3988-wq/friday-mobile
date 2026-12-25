@@ -53,7 +53,7 @@ class MailAssistant(
     suspend fun handle(request: MailCommands.Request, russian: Boolean): Answer {
         if (prefDao.get(PREF_ACCOUNT).isNullOrBlank()) {
             return Answer(
-                if (russian) "Почта не подключена. Подключите Gmail в настройках Friday."
+                if (russian) "ای میل جڑی ہوئی نہیں ہے۔ Friday کی سیٹنگ میں Gmail جوڑیں۔"
                 else "Mail isn't connected. Connect Gmail in Friday's settings."
             )
         }
@@ -68,7 +68,7 @@ class MailAssistant(
             Answer(e.message.orEmpty())
         } catch (e: IOException) {
             Log.w(TAG, "Gmail request failed: ${e.message}")
-            Answer(if (russian) "Не получилось связаться с Gmail." else "Couldn't reach Gmail.")
+            Answer(if (russian) "Gmail سے رابطہ نہیں ہو سکا۔" else "Couldn't reach Gmail.")
         }
     }
 
@@ -86,14 +86,14 @@ class MailAssistant(
         return when (Confirmation.classify(text)) {
             Confirmation.Answer.YES -> try {
                 withToken(russian) { api.send(it, MimeMessage.raw(p.draft), p.threadId) }
-                if (russian) "Отправила." else "Sent."
+                if (russian) "بھیج دیا۔" else "Sent."
             } catch (e: NoAccess) {
                 e.message
             } catch (e: IOException) {
                 Log.w(TAG, "Send failed: ${e.message}")
-                if (russian) "Не отправилось — Gmail не ответил." else "It didn't go — Gmail didn't answer."
+                if (russian) "نہیں گیا، Gmail نے جواب نہیں دیا۔" else "It didn't go — Gmail didn't answer."
             }
-            Confirmation.Answer.NO -> if (russian) "Отменила." else "Cancelled."
+            Confirmation.Answer.NO -> if (russian) "منسوخ کر دیا۔" else "Cancelled."
             Confirmation.Answer.OTHER -> {
                 Log.i(TAG, "Draft dropped: the reply was a new request")
                 null
@@ -135,7 +135,7 @@ class MailAssistant(
 
     private suspend fun prepareReply(token: String, r: MailCommands.Request.Reply, russian: Boolean): Answer {
         val target = people.findSender(token, r.to) ?: return Answer(
-            if (russian) "Не нашла писем от «${r.to}», на которые можно ответить."
+            if (russian) "«${r.to}» کی کوئی ای میل نہیں ملی جس کا جواب دیا جا سکے۔"
             else "No recent mail from “${r.to}” to reply to."
         )
         val references = listOfNotNull(target.references, target.messageId).joinToString(" ").ifBlank { null }
@@ -147,7 +147,7 @@ class MailAssistant(
             references = references
         )
         pending = Pending(draft, target.threadId, clock())
-        val subject = target.subject.ifBlank { if (russian) "без темы" else "no subject" }
+        val subject = target.subject.ifBlank { if (russian) "بغیر موضوع کے" else "no subject" }
         return Answer(MailSpeech.confirmReply(target.fromName, subject, draft.body, russian), awaitsConfirmation = true)
     }
 
@@ -155,7 +155,7 @@ class MailAssistant(
         val person = ContactMatcher.findBest(r.to, contacts.loadEmailContacts())
             ?: people.findCorrespondent(token, r.to)
             ?: return Answer(
-                if (russian) "Не нашла адрес для «${r.to}». Добавьте почту в контакт — и я найду."
+                if (russian) "«${r.to}» کا پتہ نہیں ملا۔ رابطے میں ای میل لکھ دیں، پھر مل جائے گا۔"
                 else "I couldn't find an address for “${r.to}”. Add one to the contact and I will."
             )
         val body = MimeMessage.tidyBody(r.body)

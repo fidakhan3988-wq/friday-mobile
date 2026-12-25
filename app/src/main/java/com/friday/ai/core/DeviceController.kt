@@ -87,7 +87,7 @@ class DeviceController(private val knobs: DeviceKnobs) {
         return when {
             before.fixed -> fixedVolume(say)
             !raise && before.muted ->
-                DeviceActionResult.direct(true, say("Звук медиа и так выключен", "Media is already muted"), null)
+                DeviceActionResult.direct(true, say("میڈیا کی آواز پہلے سے بند ہے", "Media is already muted"), null)
             else -> step(before, raise, say)
         }
     }
@@ -102,8 +102,8 @@ class DeviceController(private val knobs: DeviceKnobs) {
         }
         val atEdge = if (raise) base.atMax else base.atMin
         if (atEdge) {
-            val edge = if (raise) say("Громкость медиа уже на максимуме", "Media volume is already at maximum")
-            else say("Громкость медиа уже на минимуме", "Media volume is already at minimum")
+            val edge = if (raise) say("میڈیا کی آواز پہلے سے سب سے زیادہ ہے", "Media volume is already at maximum")
+            else say("میڈیا کی آواز پہلے سے سب سے کم ہے", "Media volume is already at minimum")
             return DeviceActionResult.direct(!base.muted, edge, restore(before).takeIf { before != base })
         }
         knobs.stepMediaVolume(raise)
@@ -130,9 +130,9 @@ class DeviceController(private val knobs: DeviceKnobs) {
         val message = when {
             verified -> volumeText(after, true, say)
             after.index != before.index ->
-                say("Получилось только ${after.percent}% вместо ${before.percentOf(wanted)}%",
+                say("صرف ${after.percent} فیصد ہوا، ${before.percentOf(wanted)} فیصد نہیں ہوا",
                     "Only got to ${after.percent}% instead of ${before.percentOf(wanted)}%")
-            else -> say("Громкость не изменилась", "The volume didn't change")
+            else -> say("آواز نہیں بدلی", "The volume didn't change")
         }
         // Not what was asked, but something did change: that part can still be put back.
         val undo = restore(before).takeIf { after != before }
@@ -145,12 +145,12 @@ class DeviceController(private val knobs: DeviceKnobs) {
         val before = knobs.mediaVolume()
         if (before.fixed) return fixedVolume(say)
         if (before.muted) {
-            return DeviceActionResult.direct(true, say("Звук медиа уже выключен", "Media is already muted"), null)
+            return DeviceActionResult.direct(true, say("میڈیا کی آواز پہلے سے بند ہے", "Media is already muted"), null)
         }
         knobs.setMediaMuted(true)
         val verified = knobs.mediaVolume().muted
-        val message = if (verified) say("Звук медиа выключен", "Media muted")
-        else say("Звук не выключился", "Media didn't mute")
+        val message = if (verified) say("میڈیا کی آواز بند کر دی", "Media muted")
+        else say("آواز بند نہیں ہوئی", "Media didn't mute")
         return DeviceActionResult.direct(verified, message, undo(DeviceAction.UNMUTE))
     }
 
@@ -160,7 +160,7 @@ class DeviceController(private val knobs: DeviceKnobs) {
         if (before.fixed) return fixedVolume(say)
         if (!before.muted) {
             val text = if (before.index > 0) {
-                say("Звук медиа уже включён, ${before.percent}%", "Media is already on, ${before.percent}%")
+                say("میڈیا کی آواز پہلے سے چالو ہے، ${before.percent} فیصد", "Media is already on, ${before.percent}%")
             } else {
                 silentText(say)
             }
@@ -170,35 +170,35 @@ class DeviceController(private val knobs: DeviceKnobs) {
         val after = knobs.mediaVolume()
         val verified = !after.muted
         val message = when {
-            !verified -> say("Звук не включился", "Media didn't unmute")
+            !verified -> say("آواز چالو نہیں ہوئی", "Media didn't unmute")
             after.index == 0 -> silentText(say)
-            else -> callNote(after, say("Звук медиа включён, ${after.percent}%", "Media on, ${after.percent}%"), say)
+            else -> callNote(after, say("میڈیا کی آواز چالو کر دی، ${after.percent} فیصد", "Media on, ${after.percent}%"), say)
         }
         return DeviceActionResult.direct(verified, message, undo(DeviceAction.MUTE))
     }
 
     private fun volumeText(v: MediaVolume, verified: Boolean, say: Say, already: Boolean = false): String {
         val text = when {
-            !verified -> say("Громкость не изменилась", "The volume didn't change")
-            v.index == 0 || v.muted -> say("Звук медиа выключен", "Media muted")
-            already -> say("Громкость уже ${v.percent}%", "Volume is already ${v.percent}%")
-            else -> say("Громкость ${v.percent}%", "Volume ${v.percent}%")
+            !verified -> say("آواز نہیں بدلی", "The volume didn't change")
+            v.index == 0 || v.muted -> say("میڈیا کی آواز بند کر دی", "Media muted")
+            already -> say("آواز پہلے سے ${v.percent} فیصد ہے", "Volume is already ${v.percent}%")
+            else -> say("آواز ${v.percent} فیصد", "Volume ${v.percent}%")
         }
         return if (verified) callNote(v, text, say) else text
     }
 
     /** During a call the media slider is not the call's: say which one moved. */
     private fun callNote(v: MediaVolume, text: String, say: Say): String =
-        if (v.duringCall) text + say(" (медиа; громкость разговора не менялась)", " (media; call volume unchanged)")
+        if (v.duringCall) text + say(" (میڈیا؛ کال کی آواز نہیں بدلی)", " (media; call volume unchanged)")
         else text
 
     private fun silentText(say: Say) =
-        say("Звук медиа включён, но громкость на нуле — скажите, например, «громкость 50»",
+        say("میڈیا کی آواز چالو ہے، لیکن آواز صفر پر ہے۔ مثال کے طور پر کہیں «آواز 50»",
             "Media is unmuted but its volume is zero — say, for example, \"volume 50\"")
 
     private fun fixedVolume(say: Say) = DeviceActionResult(
         DeviceActionResult.Mode.FAILED, false,
-        say("На этом выходе звука громкость фиксирована — Android её не меняет",
+        say("اس آواز والے راستے پر آواز مقرر ہے، Android اسے نہیں بدلتا",
             "This audio output has fixed volume — Android won't change it")
     )
 
@@ -215,7 +215,7 @@ class DeviceController(private val knobs: DeviceKnobs) {
             knobs.openDndAccessSettings()
             return DeviceActionResult(
                 DeviceActionResult.Mode.NEEDS_PERMISSION, null,
-                say("Нужен доступ к «Не беспокоить» — открыла настройку, включите Friday",
+                say("«ڈسٹرب نہ کریں» کی اجازت چاہیے۔ سیٹنگ کھول دی ہے، Friday کو آن کر دیں",
                     "I need Do Not Disturb access — I've opened the setting")
             )
         }
@@ -224,16 +224,16 @@ class DeviceController(private val knobs: DeviceKnobs) {
         knobs.setDnd(on)
         val verified = knobs.dndOn() == on
         val message = if (verified) dndText(on, say, already = false)
-        else say("Режим «Не беспокоить» не переключился", "Do Not Disturb didn't change")
+        else say("«ڈسٹرب نہ کریں» والا موڈ نہیں بدلا", "Do Not Disturb didn't change")
         val undo = undo(if (before) DeviceAction.DND_ON else DeviceAction.DND_OFF)
         return DeviceActionResult.direct(verified, message, undo)
     }
 
     private fun dndText(on: Boolean, say: Say, already: Boolean): String = when {
-        on && already -> say("«Не беспокоить» уже включён", "Do Not Disturb is already on")
-        !on && already -> say("«Не беспокоить» уже выключен", "Do Not Disturb is already off")
-        on -> say("«Не беспокоить» включён", "Do Not Disturb on")
-        else -> say("«Не беспокоить» выключен", "Do Not Disturb off")
+        on && already -> say("«ڈسٹرب نہ کریں» پہلے سے چالو ہے", "Do Not Disturb is already on")
+        !on && already -> say("«ڈسٹرب نہ کریں» پہلے سے بند ہے", "Do Not Disturb is already off")
+        on -> say("«ڈسٹرب نہ کریں» چالو کر دیا", "Do Not Disturb on")
+        else -> say("«ڈسٹرب نہ کریں» بند کر دیا", "Do Not Disturb off")
     }
 
     // --- ringer --------------------------------------------------------------
@@ -246,24 +246,24 @@ class DeviceController(private val knobs: DeviceKnobs) {
             knobs.openDndAccessSettings()
             return DeviceActionResult(
                 DeviceActionResult.Mode.NEEDS_PERMISSION, null,
-                say("Для беззвучного режима нужен доступ к «Не беспокоить» — открыла настройку",
+                say("خاموش موڈ کے لیے «ڈسٹرب نہ کریں» کی اجازت چاہیے۔ سیٹنگ کھول دی ہے",
                     "Silent mode needs Do Not Disturb access — I've opened the setting")
             )
         }
         knobs.setRinger(mode)
         val verified = knobs.ringer() == mode
         val message = if (verified) ringerText(mode, say, already = false)
-        else say("Режим звонка не переключился", "The ringer didn't change")
+        else say("گھنٹی والا موڈ نہیں بدلا", "The ringer didn't change")
         return DeviceActionResult.direct(verified, message, undo(before.action))
     }
 
     private fun ringerText(mode: Ringer, say: Say, already: Boolean): String {
         val name = when (mode) {
-            Ringer.NORMAL -> say("звонок со звуком", "ringer on")
-            Ringer.VIBRATE -> say("только вибрация", "vibrate only")
-            Ringer.SILENT -> say("полностью беззвучно", "fully silent")
+            Ringer.NORMAL -> say("گھنٹی کی آواز چالو", "ringer on")
+            Ringer.VIBRATE -> say("صرف وائبریشن", "vibrate only")
+            Ringer.SILENT -> say("مکمل خاموش", "fully silent")
         }
-        return if (already) say("Уже $name", "Already $name") else name.replaceFirstChar(Char::uppercase)
+        return if (already) say("پہلے سے $name ہے", "Already $name") else name.replaceFirstChar(Char::uppercase)
     }
 
     // --- brightness ------------------------------------------------------------
@@ -277,8 +277,8 @@ class DeviceController(private val knobs: DeviceKnobs) {
         knobs.setBrightnessPercent(wanted)
         val now = knobs.brightnessPercent()
         val verified = !knobs.brightnessAuto() && kotlin.math.abs(now - wanted) <= 1
-        val message = if (verified) say("Яркость $now%", "Brightness $now%")
-        else say("Яркость не изменилась", "The brightness didn't change")
+        val message = if (verified) say("روشنی $now فیصد", "Brightness $now%")
+        else say("روشنی نہیں بدلی", "The brightness didn't change")
         val undo = if (wasAuto) undo(DeviceAction.BRIGHTNESS_AUTO) else undo(DeviceAction.BRIGHTNESS_SET, before)
         return DeviceActionResult.direct(verified, message, undo)
     }
@@ -286,14 +286,14 @@ class DeviceController(private val knobs: DeviceKnobs) {
     private fun autoBrightness(say: Say): DeviceActionResult {
         if (!knobs.canWriteSettings()) return needsWriteSettings(say)
         if (knobs.brightnessAuto()) {
-            val already = say("Автояркость уже включена", "Auto-brightness is already on")
+            val already = say("خودکار روشنی پہلے سے چالو ہے", "Auto-brightness is already on")
             return DeviceActionResult.direct(true, already, null)
         }
         val before = knobs.brightnessPercent()
         knobs.setBrightnessAuto(true)
         val verified = knobs.brightnessAuto()
-        val message = if (verified) say("Автояркость включена", "Auto-brightness on")
-        else say("Автояркость не включилась", "Auto-brightness didn't turn on")
+        val message = if (verified) say("خودکار روشنی چالو کر دی", "Auto-brightness on")
+        else say("خودکار روشنی چالو نہیں ہوئی", "Auto-brightness didn't turn on")
         return DeviceActionResult.direct(verified, message, undo(DeviceAction.BRIGHTNESS_SET, before))
     }
 
@@ -301,7 +301,7 @@ class DeviceController(private val knobs: DeviceKnobs) {
         knobs.openWriteSettingsPermission()
         return DeviceActionResult(
             DeviceActionResult.Mode.NEEDS_PERMISSION, null,
-            say("Чтобы менять яркость, разрешите Friday изменять системные настройки — открыла этот экран",
+            say("روشنی بدلنے کے لیے Friday کو سسٹم سیٹنگ بدلنے کی اجازت دیں۔ وہ اسکرین کھول دی ہے",
                 "To change brightness, allow Friday to modify system settings — I've opened that screen")
         )
     }
@@ -312,15 +312,15 @@ class DeviceController(private val knobs: DeviceKnobs) {
         val name = radio.label
         val state = knobs.radioOn(radio)
         if (state == on) {
-            val already = if (on) say("$name уже включён", "$name is already on")
-            else say("$name уже выключен", "$name is already off")
+            val already = if (on) say("$name پہلے سے چالو ہے", "$name is already on")
+            else say("$name پہلے سے بند ہے", "$name is already off")
             return DeviceActionResult.direct(true, already, null)
         }
         knobs.openPanel(radio)
-        val wanted = if (on) say("включить", "turn on") else say("выключить", "turn off")
+        val wanted = if (on) say("چالو کرنا", "turn on") else say("بند کرنا", "turn off")
         return DeviceActionResult(
             DeviceActionResult.Mode.OPENED_SYSTEM_UI, null,
-            say("Android не даёт приложениям переключать $name — открыла настройку, осталось $wanted",
+            say("Android ایپس کو $name بدلنے نہیں دیتا۔ سیٹنگ کھول دی ہے، اب صرف $wanted باقی ہے",
                 "Android doesn't let apps switch $name — I've opened its settings for you to $wanted")
         )
     }
@@ -329,7 +329,7 @@ class DeviceController(private val knobs: DeviceKnobs) {
         knobs.openPanel(radio)
         return DeviceActionResult(
             DeviceActionResult.Mode.OPENED_SYSTEM_UI, null,
-            say("Открыла настройки ${radio.label}", "Opened ${radio.label} settings")
+            say("${radio.label} کی سیٹنگ کھول دی", "Opened ${radio.label} settings")
         )
     }
 

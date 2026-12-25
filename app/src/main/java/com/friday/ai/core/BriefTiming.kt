@@ -36,10 +36,10 @@ object BriefTiming {
     fun greeting(time: LocalTime, russian: Boolean): String {
         val h = time.hour
         return when {
-            h < MORNING_FROM -> if (russian) "Доброй ночи." else "Good evening."
-            h < AFTERNOON_FROM -> if (russian) "Доброе утро." else "Good morning."
-            h < EVENING_FROM -> if (russian) "Добрый день." else "Good afternoon."
-            else -> if (russian) "Добрый вечер." else "Good evening."
+            h < MORNING_FROM -> if (russian) "شب بخیر۔" else "Good evening."
+            h < AFTERNOON_FROM -> if (russian) "صبح بخیر۔" else "Good morning."
+            h < EVENING_FROM -> if (russian) "دوپہر بخیر۔" else "Good afternoon."
+            else -> if (russian) "شام بخیر۔" else "Good evening."
         }
     }
 

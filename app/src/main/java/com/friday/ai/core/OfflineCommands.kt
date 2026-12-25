@@ -24,7 +24,7 @@ object OfflineCommands {
         // torch
         "включи фонарик", "выключи фонарик", "фонарик", "фонарь",
         // volume
-        "громче", "тише", "выключи звук", "включи звук",
+        "آواز بڑھاؤں گی", "آواز گھٹاؤں گی", "выключи звук", "включи звук",
         // Alarms and timers are deliberately absent: they are only meaningful
         // with a time ("будильник на 7:30"), and a closed grammar can't carry
         // arbitrary numbers. Recognising a bare "будильник" would look like it
@@ -68,6 +68,6 @@ object OfflineCommands {
 
     /** What Friday says when it heard something it can't do without a network. */
     fun offlineRefusal(russian: Boolean): String =
-        if (russian) "Нет сети — могу только управлять телефоном."
+        if (russian) "نیٹ نہیں ہے، ابھی صرف فون چلا سکتی ہوں۔"
         else "No connection — I can only control the phone right now."
 }

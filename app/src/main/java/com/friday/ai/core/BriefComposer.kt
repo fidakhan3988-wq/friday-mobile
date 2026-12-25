@@ -30,7 +30,7 @@ object BriefComposer {
      */
     fun missedSummary(notifications: List<NotificationSummary>, russian: Boolean): String {
         if (notifications.isEmpty()) {
-            return if (russian) "Ничего нового." else "Nothing new."
+            return if (russian) "کچھ نیا نہیں ہے۔" else "Nothing new."
         }
 
         val byApp = notifications.groupBy { it.appName }
@@ -50,7 +50,7 @@ object BriefComposer {
                 append("$total notification${if (total == 1) "" else "s"}: $named")
             }
             if (remaining > 0) {
-                append(if (russian) " и ещё $remaining" else " and $remaining more")
+                append(if (russian) " اور مزید $remaining" else " and $remaining more")
             }
             append(".")
 
@@ -84,7 +84,7 @@ object BriefComposer {
 
         parts += when {
             agenda.isEmpty() ->
-                if (russian) "В календаре сегодня пусто." else "Nothing in the calendar today."
+                if (russian) "آج کیلنڈر میں کچھ نہیں ہے۔" else "Nothing in the calendar today."
             else -> {
                 val shown = agenda.take(MAX_AGENDA_ITEMS)
                     .joinToString(", ") { "${it.title} в ${it.timeLabel}" }

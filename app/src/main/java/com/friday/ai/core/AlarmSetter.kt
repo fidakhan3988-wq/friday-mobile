@@ -35,9 +35,9 @@ class AlarmSetter(
     suspend fun set(time: LocalTime, label: String?, russian: Boolean): String {
         val expected = AlarmRequest.nextOccurrence(time, now()).atZone(zone()).toInstant().toEpochMilli()
         when (send(time, label, skipUi = true)) {
-            Sent.NO_APP -> return if (russian) "На телефоне нет приложения Часы, которое принимает будильники."
+            Sent.NO_APP -> return if (russian) "فون میں ایسی گھڑی والی ایپ نہیں ہے جو الارم قبول کرے۔"
             else "There's no Clock app that accepts alarms on this phone."
-            Sent.REFUSED -> return if (russian) "Часы не разрешили Пятнице поставить будильник."
+            Sent.REFUSED -> return if (russian) "گھڑی والی ایپ نے Friday کو الارم لگانے کی اجازت نہیں دی۔"
             else "The Clock app didn't allow Friday to set the alarm."
             Sent.OK -> Unit
         }

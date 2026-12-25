@@ -67,7 +67,7 @@ class MediaControls(
         }
         return when {
             target != null -> transport(target, action, russian)
-            !action.startsPlayback -> if (russian) "Сейчас ничего не играет" else "Nothing is playing"
+            !action.startsPlayback -> if (russian) "ابھی کچھ نہیں چل رہا" else "Nothing is playing"
             else -> startPlayer(named, action, russian)
         }
     }
@@ -86,14 +86,14 @@ class MediaControls(
         return try {
             when (action) {
                 MediaAction.PLAY -> play(target, russian)
-                MediaAction.PAUSE -> { pause(target); say("Пауза", "Paused") }
+                MediaAction.PAUSE -> { pause(target); say("روک دیا", "Paused") }
                 // Pause, not stop: Spotify and others ignore stop(), and a stopped
                 // player cannot be resumed with "продолжи".
-                MediaAction.STOP -> { pause(target); say("Остановила", "Stopped") }
-                MediaAction.NEXT -> { controls.skipToNext(); say("Следующий трек", "Next track") }
-                MediaAction.PREVIOUS -> { controls.skipToPrevious(); say("Предыдущий трек", "Previous track") }
+                MediaAction.STOP -> { pause(target); say("بند کر دیا", "Stopped") }
+                MediaAction.NEXT -> { controls.skipToNext(); say("اگلا ٹریک", "Next track") }
+                MediaAction.PREVIOUS -> { controls.skipToPrevious(); say("پچھلا ٹریک", "Previous track") }
                 MediaAction.TOGGLE ->
-                    if (sessions.isPlaying(target)) { pause(target); say("Пауза", "Paused") }
+                    if (sessions.isPlaying(target)) { pause(target); say("روک دیا", "Paused") }
                     else play(target, russian)
             }
         } catch (e: Exception) {
@@ -124,14 +124,14 @@ class MediaControls(
         // Paused while Friday listens, so "the playing one" may be paused right now:
         // the first session is the one most recently in use.
         val session = active.firstOrNull(sessions::isPlaying) ?: active.firstOrNull()
-        val nothing = if (russian) "Сейчас ничего не играет" else "Nothing is playing"
+        val nothing = if (russian) "ابھی کچھ نہیں چل رہا" else "Nothing is playing"
         val meta = session?.metadata ?: return nothing
         val title = meta.getString(MediaMetadata.METADATA_KEY_TITLE) ?: return nothing
         val artist = meta.getString(MediaMetadata.METADATA_KEY_ARTIST)
             ?: meta.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST)
         val by = artist?.let { " — $it" }.orEmpty()
         val where = ", " + label(session.packageName)
-        return if (russian) "Сейчас играет «$title»$by$where" else "Now playing \"$title\"$by$where"
+        return if (russian) "ابھی «$title» چل رہا ہے$by$where" else "Now playing \"$title\"$by$where"
     }
 
     /** Called when Friday gives the audio back: re-pauses a player the user paused, if it started again. */
@@ -165,11 +165,11 @@ class MediaControls(
         return try {
             audioManager.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
             audioManager.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
-            if (russian) "Отправила команду плееру — проверить, сработало ли, не могу"
+            if (russian) "پلیئر کو حکم بھیج دیا ہے، لیکن جانچ نہیں سکتی کہ کام ہوا یا نہیں"
             else "Sent the command to the player — I can't check whether it worked"
         } catch (e: Exception) {
             Log.e(TAG, "Media key failed: ${e.message}")
-            if (russian) "Не нашла, чем управлять" else "Found nothing to control"
+            if (russian) "کنٹرول کرنے کے لیے کچھ نہیں ملا" else "Found nothing to control"
         }
     }
 
@@ -178,9 +178,9 @@ class MediaControls(
             Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
-        if (russian) "Чтобы управлять плеером, включите доступ Friday к уведомлениям — открыла настройки"
+        if (russian) "پلیئر چلانے کے لیے Friday کو نوٹیفکیشن کی اجازت دیں۔ سیٹنگ کھول دی ہے"
         else "To control the player, allow Friday notification access — I've opened the settings"
     } catch (_: Exception) {
-        if (russian) "Нужен доступ к уведомлениям" else "I need notification access"
+        if (russian) "نوٹیفکیشن کی اجازت چاہیے" else "I need notification access"
     }
 }

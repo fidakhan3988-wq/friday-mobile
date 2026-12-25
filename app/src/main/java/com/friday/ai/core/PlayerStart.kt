@@ -29,14 +29,14 @@ object PlayerStart {
     fun reply(outcome: Outcome, player: String, russian: Boolean, query: String? = null): String {
         val what = query?.let { if (russian) "«$it» " else "\"$it\" " }.orEmpty()
         return when (outcome) {
-            Outcome.PLAYING -> if (russian) "Играет ${what}в $player" else "Playing ${what}on $player"
+            Outcome.PLAYING -> if (russian) "${what} $player پر چل رہا ہے" else "Playing ${what}on $player"
             Outcome.OPENED_NOT_PLAYING ->
-                if (russian) "$player открыт, но сам не начал играть — нажмите ▶"
+                if (russian) "$player کھل گیا ہے، لیکن خود چلنا شروع نہیں ہوا۔ چلانے کا بٹن دبائیں"
                 else "$player is open but didn't start — press play"
             Outcome.OPENED_UNVERIFIED ->
-                if (russian) "Открыла $player — не вижу, играет ли он"
+                if (russian) "$player کھول دیا ہے، لیکن نظر نہیں آ رہا کہ چل رہا ہے یا نہیں"
                 else "Opened $player — I can't tell whether it's playing"
-            Outcome.NOT_INSTALLED -> if (russian) "$player не установлен" else "$player isn't installed"
+            Outcome.NOT_INSTALLED -> if (russian) "$player انسٹال نہیں ہے" else "$player isn't installed"
         }
     }
 }

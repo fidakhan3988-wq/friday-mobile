@@ -26,19 +26,19 @@ object Unread {
     /** "Сообщения от: Милана, Фирдавс и Абдулазиз. Чьё прочитать первым?" — newest first. */
     fun whoWrote(chats: List<Conversation>, russian: Boolean): String {
         val names = names(chats, russian)
-        return if (russian) "Сообщения от: $names. Чьё прочитать первым?" else "Messages from $names. Whose first?"
+        return if (russian) "پیغام ان کے ہیں: $names۔ پہلے کس کا پڑھوں؟" else "Messages from $names. Whose first?"
     }
 
     /** Said after one chat is read, while others wait. */
     fun stillUnread(chats: List<Conversation>, russian: Boolean): String =
-        if (russian) "Ещё не прочитаны: ${names(chats, true)}." else "Still unread: ${names(chats, false)}."
+        if (russian) "ابھی یہ نہیں پڑھے: ${names(chats, true)}۔" else "Still unread: ${names(chats, false)}."
 
     /** One chat, as read out: word for word, or [summary] when it was long. */
     fun tell(chat: Conversation, summary: String?, russian: Boolean): String {
         if (summary == null) return Conversations.retell(listOf(chat), russian)
-        val where = if (russian) "в ${chat.app}" else "on ${chat.app}"
+        val where = if (russian) "${chat.app} میں" else "on ${chat.app}"
         val brief = summary.trim().trimEnd('.')
-        return if (russian) "${chat.title} $where. Коротко: $brief." else "${chat.title} $where. In short: $brief."
+        return if (russian) "${chat.title} $where۔ مختصر یہ ہے: $brief۔" else "${chat.title} $where. In short: $brief."
     }
 
     /** Too much to read word for word. */
@@ -57,6 +57,6 @@ object Unread {
     private fun names(chats: List<Conversation>, russian: Boolean): String {
         val names = chats.sortedByDescending { it.updatedAt }.map { it.title }
         if (names.size == 1) return names.single()
-        return names.dropLast(1).joinToString(", ") + (if (russian) " и " else " and ") + names.last()
+        return names.dropLast(1).joinToString(", ") + (if (russian) " اور " else " and ") + names.last()
     }
 }

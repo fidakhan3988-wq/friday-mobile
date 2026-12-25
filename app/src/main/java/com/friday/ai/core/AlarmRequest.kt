@@ -105,12 +105,12 @@ object AlarmRequest {
     fun reply(time: LocalTime, check: Check, russian: Boolean): String {
         val t = "%02d:%02d".format(time.hour, time.minute)
         return when (check) {
-            Check.CONFIRMED -> if (russian) "Будильник на $t поставлен." else "Alarm set for $t."
+            Check.CONFIRMED -> if (russian) "$t کا الارم لگا دیا ہے۔" else "Alarm set for $t."
             Check.UNVERIFIABLE ->
-                if (russian) "Будильник на $t отправлен в Часы. Проверить не могу: раньше стоит другой."
+                if (russian) "$t کا الارم گھڑی والی ایپ کو بھیج دیا ہے۔ جانچ نہیں سکتی، کیونکہ اس سے پہلے ایک اور الارم ہے۔"
                 else "Alarm for $t sent to Clock. I can't confirm it: an earlier alarm is next."
             Check.MISSING ->
-                if (russian) "Часы не создали будильник на $t сами — открыла их, сохраните, пожалуйста."
+                if (russian) "گھڑی والی ایپ نے $t کا الارم خود نہیں بنایا۔ ایپ کھول دی ہے، براہ کرم محفوظ کر لیں۔"
                 else "Clock didn't create the $t alarm on its own — I've opened it for you to save."
         }
     }
@@ -125,7 +125,7 @@ object AlarmRequest {
         val requested = alarm.date ?: return ""
         return when {
             requested.atTime(alarm.time).isBefore(now) ->
-                if (russian) "$t уже прошло." else "$t has already passed."
+                if (russian) "$t گزر چکا ہے۔" else "$t has already passed."
             russian ->
                 "Часы ставят будильник только на ближайшие $t, а это не тот день. " +
                     "Скажите «поставь будильник на $t», если ближайшие подходят."

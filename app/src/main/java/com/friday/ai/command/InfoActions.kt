@@ -40,7 +40,7 @@ class InfoActions(
     private fun tellTime(russian: Boolean): String {
         val t = java.time.LocalTime.now()
         val hhmm = "%02d:%02d".format(t.hour, t.minute)
-        return if (russian) "Сейчас $hhmm" else "It's $hhmm"
+        return if (russian) "ابھی وقت $hhmm ہے" else "It's $hhmm"
     }
 
     /**
@@ -51,8 +51,8 @@ class InfoActions(
     private suspend fun weather(c: CommandResult.Weather, russianSpeaker: Boolean): String {
         // A Cyrillic place name means a Russian answer whatever else is set.
         val russian = russianSpeaker || c.place.orEmpty().any { it in 'а'..'я' || it in 'А'..'Я' }
-        val where = c.place ?: if (russian) "вашего места" else "where you are"
+        val where = c.place ?: if (russian) "آپ کی جگہ" else "where you are"
         return weather.summary(c.place, c.dayOffset, russian)
-            ?: if (russian) "Не смогла получить погоду для «$where»" else "Couldn't get the weather for $where"
+            ?: if (russian) "«$where» کے موسم کی معلومات نہیں مل سکیں" else "Couldn't get the weather for $where"
     }
 }

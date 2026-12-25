@@ -141,7 +141,7 @@ class CommandExecutor(
                 is Outcome.Reply -> outcome.text
                 Outcome.Silent -> null
                 // Not produced by the router inside a sequence; said rather than dropped.
-                else -> if (russian) "Это нужно сделать отдельно." else "That needs doing on its own."
+                else -> if (russian) "یہ کام الگ سے کرنا ہوگا۔" else "That needs doing on its own."
             }
         }.filter { it.isNotBlank() }
         return Outcome.Reply(replies.joinToString(" ") { it.trim().let { r -> if (r.last() in ".!?…") r else "$r." } })
@@ -151,15 +151,15 @@ class CommandExecutor(
         val opened = opener?.open(link.url) == true
         return when {
             opened && link.silent -> Outcome.Silent
-            opened -> Outcome.Reply(if (russian) "Открываю «${link.name}»." else "Opening ${link.name}.")
-            else -> Outcome.Reply(if (russian) "Не нашла браузер, чтобы открыть ссылку." else "No browser to open it.")
+            opened -> Outcome.Reply(if (russian) "«${link.name}» کھول رہی ہوں۔" else "Opening ${link.name}.")
+            else -> Outcome.Reply(if (russian) "لنک کھولنے کے لیے براؤزر نہیں ملا۔" else "No browser to open it.")
         }
     }
 
     /** A step inside a mode always yields words. */
     private fun replyOf(outcome: Outcome, russian: Boolean): String =
         (outcome as? Outcome.Reply)?.text
-            ?: if (russian) "Это нужно сделать отдельно." else "That needs doing on its own."
+            ?: if (russian) "یہ کام الگ سے کرنا ہوگا۔" else "That needs doing on its own."
 
     private suspend fun single(command: CommandResult, russian: Boolean): Outcome {
         val (locked, verified) = lock()
@@ -185,7 +185,7 @@ class CommandExecutor(
                     modes?.handle(command, russian, router = { router.route(it) }) { step ->
                         replyOf(single(step, russian), russian)
                     }
-                        ?: if (russian) "Режимы недоступны." else "Modes aren't available."
+                        ?: if (russian) "موڈ دستیاب نہیں ہیں۔" else "Modes aren't available."
                 )
             }
         }

@@ -78,11 +78,11 @@ class MessageAssistant(
         val chats = inbox.chats(clock())
         if (who != null && !Conversations.isPronoun(who)) {
             val chat = Conversations.find(who, chats)
-                ?: return if (russian) "От «$who» новых сообщений нет." else "Nothing new from $who."
+                ?: return if (russian) "«$who» کا کوئی نیا پیغام نہیں ہے۔" else "Nothing new from $who."
             return tell(chat, russian)
         }
         return when (chats.size) {
-            0 -> if (russian) "Непрочитанных сообщений нет." else "No unread messages."
+            0 -> if (russian) "کوئی بنا پڑھا پیغام نہیں ہے۔" else "No unread messages."
             1 -> tell(chats.single(), russian)
             else -> {
                 askedAt = clock()
@@ -115,11 +115,11 @@ class MessageAssistant(
         return when {
             chat == null && ReplyTarget.isMailFor(who, loose) ->
                 mail.handle(MailCommands.Request.Reply(who.orEmpty(), text), russian).text
-            chat == null -> if (russian) "Не знаю, кому ответить: новых сообщений нет." else "Nobody to reply to."
+            chat == null -> if (russian) "معلوم نہیں کس کو جواب دوں، کوئی نیا پیغام نہیں ہے۔" else "Nobody to reply to."
             !chat.canReply ->
-                if (russian) "${chat.app} не даёт ответить из уведомления — откройте чат."
+                if (russian) "${chat.app} نوٹیفکیشن سے جواب دینے نہیں دیتا۔ چیٹ کھولیں۔"
                 else "${chat.app} doesn't allow replies from its notification — open the chat."
-            choice.text.isBlank() -> if (russian) "Что ответить?" else "What should I reply?"
+            choice.text.isBlank() -> if (russian) "کیا جواب دوں؟" else "What should I reply?"
             choice.sendNow -> send(chat, choice.text, russian)
             else -> {
                 pending = Pending(chat, choice.text, now)
@@ -142,7 +142,7 @@ class MessageAssistant(
             Confirmation.Answer.YES -> Conversations.find(null, unread)
             Confirmation.Answer.NO -> {
                 askedAt = null
-                return if (russian) "Хорошо, позже." else "Okay, later."
+                return if (russian) "ٹھیک ہے، بعد میں۔" else "Okay, later."
             }
             Confirmation.Answer.OTHER -> null
         } ?: return null
@@ -156,7 +156,7 @@ class MessageAssistant(
             Confirmation.Answer.OTHER -> null
             Confirmation.Answer.NO -> {
                 pending = null
-                if (russian) "Не отправляю." else "Not sent."
+                if (russian) "نہیں بھیج رہی۔" else "Not sent."
             }
             Confirmation.Answer.YES -> {
                 pending = null
@@ -170,7 +170,7 @@ class MessageAssistant(
         val sent = inbox.reply(context, chat, text)
         if (sent) inbox.markRead(chat.key, clock())
         return when {
-            sent && !echo -> if (russian) "Отправила." else "Sent."
+            sent && !echo -> if (russian) "بھیج دیا۔" else "Sent."
             sent && russian -> "Отправила «${chat.title}»: «$text»."
             sent -> "Sent to ${chat.title}: \"$text\"."
             russian -> "Уведомление уже закрыто — ответить из него нельзя. Откройте ${chat.app}."

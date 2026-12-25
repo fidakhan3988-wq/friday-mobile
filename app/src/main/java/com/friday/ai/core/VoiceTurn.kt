@@ -31,7 +31,7 @@ object VoiceTurn {
         /** Close with "Не расслышал" on screen. */
         SAY_NOT_HEARD,
 
-        /** Close with "Не узнала голос" on screen. */
+        /** Close with "آواز پہچانی نہیں گئی" on screen. */
         SAY_NOT_RECOGNISED
     }
 

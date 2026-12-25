@@ -52,13 +52,13 @@ object Conversations {
 
     /** "Мама в WhatsApp: «Ты где?» «Позвони». Иван в Telegram: «Ок»." */
     fun retell(chats: List<Conversation>, russian: Boolean): String {
-        if (chats.isEmpty()) return if (russian) "Новых сообщений нет." else "No new messages."
+        if (chats.isEmpty()) return if (russian) "کوئی نیا پیغام نہیں ہے۔" else "No new messages."
         return chats.sortedByDescending { it.updatedAt }.joinToString(" ") { chat ->
             val said = chat.messages.takeLast(SPOKEN_MESSAGES).joinToString(" ") { m ->
                 val who = if (chat.isGroup) "${m.sender}: " else ""
                 "«$who${m.text.take(SPOKEN_MESSAGE_CHARS)}»"
             }
-            val where = if (russian) "в ${chat.app}" else "on ${chat.app}"
+            val where = if (russian) "${chat.app} میں" else "on ${chat.app}"
             "${chat.title} $where: $said."
         }
     }
@@ -72,6 +72,6 @@ object Conversations {
     }
 
     fun confirmReply(chat: Conversation, text: String, russian: Boolean): String =
-        if (russian) "Ответить «${chat.title}» в ${chat.app}: «$text»?"
+        if (russian) "${chat.app} میں «${chat.title}» کو جواب: «$text»؟"
         else "Reply to ${chat.title} on ${chat.app}: \"$text\"?"
 }

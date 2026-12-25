@@ -36,7 +36,7 @@ object VoicePresentation {
             "Пятница", PanelView.Tone.CYAN, PanelView.Mood.SPEAKING, p.answer?.ifBlank { null } ?: "Пятница здесь"
         )
         VoicePhase.LISTENING -> PanelView(
-            "Слушаю", PanelView.Tone.CYAN, PanelView.Mood.LISTENING, if (p.hearing) "Слышу вас…" else null
+            "سن رہی ہوں", PanelView.Tone.CYAN, PanelView.Mood.LISTENING, if (p.hearing) "Слышу вас…" else null
         )
         VoicePhase.PROCESSING -> when {
             !p.answer.isNullOrBlank() -> PanelView("Думаю", PanelView.Tone.AMBER, PanelView.Mood.THINKING, p.answer)
@@ -45,7 +45,7 @@ object VoicePresentation {
         }
         VoicePhase.SPEAKING -> PanelView(speaker(p), PanelView.Tone.CYAN, PanelView.Mood.SPEAKING, p.answer)
         VoicePhase.RESULT -> PanelView(speaker(p), PanelView.Tone.MUTED, PanelView.Mood.IDLE, p.answer)
-        VoicePhase.ERROR -> PanelView("Не получилось", PanelView.Tone.ERROR, PanelView.Mood.IDLE, p.answer)
+        VoicePhase.ERROR -> PanelView("نہیں ہو سکا", PanelView.Tone.ERROR, PanelView.Mood.IDLE, p.answer)
     }
 
     /**
@@ -59,7 +59,7 @@ object VoicePresentation {
         val hint = if (withheld) HIDDEN else null
         return when (p.phase) {
             VoicePhase.GREETING -> PanelView("Пятница здесь", PanelView.Tone.CYAN, PanelView.Mood.SPEAKING, null)
-            VoicePhase.LISTENING -> PanelView("Слушаю", PanelView.Tone.CYAN, PanelView.Mood.LISTENING, null)
+            VoicePhase.LISTENING -> PanelView("سن رہی ہوں", PanelView.Tone.CYAN, PanelView.Mood.LISTENING, null)
             VoicePhase.PROCESSING ->
                 PanelView("Обрабатываю запрос", PanelView.Tone.AMBER, PanelView.Mood.THINKING, null)
             VoicePhase.SPEAKING ->
@@ -67,7 +67,7 @@ object VoicePresentation {
             VoicePhase.RESULT ->
                 PanelView("Ответ готов", PanelView.Tone.MUTED, PanelView.Mood.IDLE, hint, canReveal = withheld)
             VoicePhase.ERROR -> PanelView(
-                "Не получилось", PanelView.Tone.ERROR, PanelView.Mood.IDLE, hint, canReveal = withheld
+                "نہیں ہو سکا", PanelView.Tone.ERROR, PanelView.Mood.IDLE, hint, canReveal = withheld
             )
         }
     }

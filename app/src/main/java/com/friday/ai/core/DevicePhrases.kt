@@ -6,7 +6,7 @@ import com.friday.ai.domain.model.DeviceAction
 /**
  * How the phone's own settings are asked for in words: the ringer
  * ("беззвучный режим", "на вибрацию"), brightness ("яркость на 30",
- * "ярче", "автояркость") and whether a radio phrase means on or off.
+ * "روشنی بڑھاؤں گی", "خودکار روشنی") and whether a radio phrase means on or off.
  * Part of [CommandRouter]; kept apart so the router stays a list of kinds
  * of request.
  */

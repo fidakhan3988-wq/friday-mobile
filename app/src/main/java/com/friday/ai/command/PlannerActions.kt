@@ -31,7 +31,7 @@ class PlannerActions(
         is CommandResult.CreateErrand -> {
             errandDao.insert(ErrandEntity(what = c.what))
             watchErrands()
-            if (russian) "Напомню, когда будете рядом" else "I'll remind you when you're nearby"
+            if (russian) "جب آپ قریب ہوں گے تو یاد دلا دوں گی" else "I'll remind you when you're nearby"
         }
         // Notes go to Lazuri so they show up on the PC too.
         is CommandResult.CreateNote ->

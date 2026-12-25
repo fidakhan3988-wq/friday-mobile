@@ -96,7 +96,7 @@ class Caller(
             prefDao.set(UserPreferenceEntity(usualKey(person), requested.name))
         }
         return when (choice?.channel) {
-            null -> if (russian) "У «${person.name}» нет номера" else "${person.name} has no number"
+            null -> if (russian) "«${person.name}» کا نمبر نہیں ہے" else "${person.name} has no number"
             Channel.SMS -> apps.dial(choice.number.e164 ?: choice.number.raw, person.name)
             else -> viaMessenger(person, choice, russian)
         }
@@ -150,13 +150,13 @@ class Caller(
             } else {
                 openChat(choice, pkg)
                 if (russian) "Открыла чат с «${person.name}» в $app$why — нажмите трубку. " +
-                    "Звонить сразу смогу, когда в $app включена синхронизация контактов"
+                    "$app میں رابطوں کی ہم آہنگی چالو ہو تو سیدھی کال کر سکوں گی"
                 else "Opened the ${person.name} chat in $app$why — tap the call button. " +
                     "I can call directly once contact sync is on in $app"
             }
         } catch (e: Exception) {
             Log.e(TAG, "Messenger call failed: ${e.message}")
-            if (russian) "Не смогла позвонить через $app" else "Couldn't call through $app"
+            if (russian) "$app سے کال نہیں ہو سکی" else "Couldn't call through $app"
         }
     }
 

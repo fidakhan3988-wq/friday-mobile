@@ -74,7 +74,7 @@ object WeatherReport {
                 val lo = next.minOf { it.temperature }
                 val hi = next.maxOf { it.temperature }
                 val span = Say.range(lo, hi, russian)
-                append(' ').append(if (russian) "В ближайшие часы $span." else "Over the next few hours $span.")
+                append(' ').append(if (russian) "آنے والے چند گھنٹوں میں $span۔" else "Over the next few hours $span.")
             }
         }
     }
@@ -84,8 +84,8 @@ object WeatherReport {
         val day = f.days.firstOrNull { it.date == date }
         val hours = f.hours.filter { it.time.toLocalDate() == date }
         val name = when (dayOffset) {
-            1 -> if (russian) "Завтра" else "Tomorrow"
-            else -> if (russian) "Послезавтра" else "The day after tomorrow"
+            1 -> if (russian) "کل" else "Tomorrow"
+            else -> if (russian) "پرسوں" else "The day after tomorrow"
         }
         val lo = day?.min ?: hours.minOfOrNull { it.temperature } ?: return noData(f.place, russian)
         val hi = day?.max ?: hours.maxOf { it.temperature }
@@ -94,12 +94,12 @@ object WeatherReport {
         val condition = WeatherCodes.describe(code, russian)
         return buildString {
             append(
-                if (russian) "$name в ${f.place} ${Say.range(lo, hi, true)}, $condition."
+                if (russian) "$name کو ${f.place} میں $condition ہوگا، درجہ حرارت ${Say.range(lo, hi, true)}۔"
                 else "$name in ${f.place}: ${Say.range(lo, hi, false)}, $condition."
             )
             append(' ').append(precipitation(hours, russian, later = false, dayTotal = day))
             val gusts = Say.wind(windMax, russian)
-            append(' ').append(if (russian) "Ветер до $gusts." else "Wind up to $gusts.")
+            append(' ').append(if (russian) "ہوا $gusts تک چلے گی۔" else "Wind up to $gusts.")
         }
     }
 
@@ -118,9 +118,9 @@ object WeatherReport {
 
     private fun dry(chance: Int?, russian: Boolean, later: Boolean): String = when {
         chance != null && chance >= SOME_CHANCE ->
-            if (russian) "Осадки маловероятны, вероятность $chance%." else "Rain is unlikely, $chance% chance."
-        later -> if (russian) "Без осадков до конца дня." else "Dry for the rest of the day."
-        else -> if (russian) "Без осадков." else "No rain expected."
+            if (russian) "بارش کا امکان کم ہے، امکان $chance فیصد ہے۔" else "Rain is unlikely, $chance% chance."
+        later -> if (russian) "دن کے آخر تک بارش نہیں ہوگی۔" else "Dry for the rest of the day."
+        else -> if (russian) "بارش نہیں ہوگی۔" else "No rain expected."
     }
 
     private fun wet(wet: List<Hour>, mm: Double, chance: Int?, russian: Boolean): String {
@@ -128,11 +128,11 @@ object WeatherReport {
         val to = Say.clock(wet.last().time.plusHours(1), russian)
         val gaps = wet.zipWithNext().any { (a, b) -> b.time != a.time.plusHours(1) }
         val parts = mutableListOf(
-            kind(wet, russian) + (if (russian) " с $from до $to" else " from $from to $to") +
-                (if (gaps) (if (russian) " с перерывами" else " on and off") else "")
+            kind(wet, russian) + (if (russian) " $from سے $to تک" else " from $from to $to") +
+                (if (gaps) (if (russian) " وقفے وقفے سے" else " on and off") else "")
         )
-        if (mm >= WET_MM) parts += if (russian) "около ${Say.amount(mm)} мм" else "about ${Say.amount(mm)} mm"
-        chance?.let { parts += if (russian) "вероятность $it%" else "$it% chance" }
+        if (mm >= WET_MM) parts += if (russian) "تقریباً ${Say.amount(mm)} ملی میٹر" else "about ${Say.amount(mm)} mm"
+        chance?.let { parts += if (russian) "امکان $it فیصد" else "$it% chance" }
         return parts.joinToString(", ") + "."
     }
 
@@ -143,10 +143,10 @@ object WeatherReport {
     private fun kind(wet: List<Hour>, russian: Boolean): String {
         val snow = wet.count { it.code in SNOW_CODES }
         return when {
-            snow == wet.size -> if (russian) "Снег" else "Snow"
-            snow > 0 -> if (russian) "Дождь со снегом" else "Rain and snow"
-            wet.any { it.code in STORM_CODES } -> if (russian) "Дождь с грозой" else "Rain with thunderstorms"
-            else -> if (russian) "Дождь" else "Rain"
+            snow == wet.size -> if (russian) "برف" else "Snow"
+            snow > 0 -> if (russian) "بارش اور برف" else "Rain and snow"
+            wet.any { it.code in STORM_CODES } -> if (russian) "گرج چمک کے ساتھ بارش" else "Rain with thunderstorms"
+            else -> if (russian) "بارش" else "Rain"
         }
     }
 
@@ -154,7 +154,7 @@ object WeatherReport {
     private val STORM_CODES = setOf(95, 96, 99)
 
     private fun noData(place: String, russian: Boolean) =
-        if (russian) "Прогноза для $place на этот день нет." else "There's no forecast for $place that day."
+        if (russian) "$place کے لیے اس دن کے موسم کی خبر نہیں ہے۔" else "There's no forecast for $place that day."
 }
 
 /** How numbers are said: degrees with a sign, wind in the units the listener thinks in, clock times. */
@@ -173,7 +173,7 @@ internal object Say {
 
     /** Russian speakers think of wind in metres a second; English ones in km/h. */
     fun wind(kmh: Double, russian: Boolean): String =
-        if (russian) "${(kmh / KMH_PER_MS).roundToInt()} м/с" else "${kmh.roundToInt()} km/h"
+        if (russian) "${kmh.roundToInt()} کلومیٹر فی گھنٹہ" else "${kmh.roundToInt()} km/h"
 
     fun amount(mm: Double): String = if (mm < 1) "%.1f".format(mm).replace('.', ',') else "${mm.roundToInt()}"
 

@@ -214,7 +214,7 @@ private fun phaseText(phase: VoiceCalibrator.Phase): String = when (phase) {
     VoiceCalibrator.Phase.MEASURING_SILENCE -> "Тишина… измеряю фоновый шум"
     VoiceCalibrator.Phase.WAITING_FOR_SPEECH -> "Теперь скажите что-нибудь, например «Пятница, открой камеру»"
     VoiceCalibrator.Phase.MEASURING_SPEECH -> "Продолжайте… измеряю голос"
-    VoiceCalibrator.Phase.DONE -> "Готово"
+    VoiceCalibrator.Phase.DONE -> "ہو گیا"
 }
 
 private fun phaseProgress(phase: VoiceCalibrator.Phase): Float = when (phase) {

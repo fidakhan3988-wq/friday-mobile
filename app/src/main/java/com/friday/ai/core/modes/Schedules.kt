@@ -60,12 +60,12 @@ object ScheduleMath {
     fun describe(days: Set<DayOfWeek>, time: LocalTime, russian: Boolean): String {
         val at = "%d:%02d".format(time.hour, time.minute)
         val which = when (days) {
-            Days.ALL, emptySet<DayOfWeek>() -> if (russian) "каждый день" else "every day"
-            Days.WEEKDAYS -> if (russian) "по будням" else "on weekdays"
-            Days.WEEKEND -> if (russian) "по выходным" else "at weekends"
+            Days.ALL, emptySet<DayOfWeek>() -> if (russian) "ہر دن" else "every day"
+            Days.WEEKDAYS -> if (russian) "کام والے دنوں میں" else "on weekdays"
+            Days.WEEKEND -> if (russian) "چھٹی والے دنوں میں" else "at weekends"
             else -> (if (russian) "по " else "on ") + days.sorted().joinToString(", ") { short(it, russian) }
         }
-        return if (russian) "$which в $at" else "$which at $at"
+        return if (russian) "$which $at پر" else "$which at $at"
     }
 
     private val RU_DAYS = listOf("пн", "вт", "ср", "чт", "пт", "сб", "вс")

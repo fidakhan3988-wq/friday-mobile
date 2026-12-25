@@ -29,40 +29,40 @@ object ModeSteps {
             "phone_control" -> device(s("target"), s("state"), s("level"), russian)
             "play" -> {
                 val query = s("query").orEmpty()
-                val app = s("app")?.let { say(" в $it", " in $it") }.orEmpty()
-                say("включу «$query»$app", "play \"$query\"$app")
+                val app = s("app")?.let { say(" $it میں", " in $it") }.orEmpty()
+                say("«$query»$app چلاؤں گی", "play \"$query\"$app")
             }
             "media" -> when (s("action")) {
-                "pause", "stop" -> say("поставлю музыку на паузу", "pause the music")
-                "next" -> say("следующий трек", "next track")
-                "previous" -> say("предыдущий трек", "previous track")
-                else -> say("продолжу музыку", "resume the music")
+                "pause", "stop" -> say("موسیقی روک دوں گی", "pause the music")
+                "next" -> say("اگلا ٹریک", "next track")
+                "previous" -> say("پچھلا ٹریک", "previous track")
+                else -> say("موسیقی پھر چلاؤں گی", "resume the music")
             }
             "flashlight" -> when (s("state")) {
-                "on" -> say("включу фонарик", "turn the flashlight on")
-                "off" -> say("выключу фонарик", "turn the flashlight off")
-                else -> say("переключу фонарик", "toggle the flashlight")
+                "on" -> say("ٹارچ چالو کروں گی", "turn the flashlight on")
+                "off" -> say("ٹارچ بند کروں گی", "turn the flashlight off")
+                else -> say("ٹارچ کی حالت بدل دوں گی", "toggle the flashlight")
             }
             "set_alarm" -> {
                 val time = "%s:%02d".format(s("hour") ?: "?", s("minute")?.toIntOrNull() ?: 0)
-                say("будильник на $time", "alarm at $time")
+                say("$time پر الارم", "alarm at $time")
             }
             "set_timer" -> {
                 val minutes = (s("seconds")?.toIntOrNull() ?: 0) / SECONDS_PER_MINUTE
-                say("таймер на $minutes мин", "a $minutes-minute timer")
+                say("$minutes منٹ کا ٹائمر", "a $minutes-minute timer")
             }
             "open_app" -> say("открою ${s("name")}", "open ${s("name")}")
-            "weather" -> say("скажу погоду", "tell the weather")
-            "briefing" -> say("утренняя сводка", "the morning briefing")
-            "read_messages" -> say("прочитаю новые сообщения", "read new messages")
+            "weather" -> say("موسم بتاؤں گی", "tell the weather")
+            "briefing" -> say("صبح کا خلاصہ", "the morning briefing")
+            "read_messages" -> say("نئے پیغام پڑھوں گی", "read new messages")
             "send_message" -> say("напишу ${s("contact")}: «${s("text").orEmpty()}»", "message ${s("contact")}: \"${s("text").orEmpty()}\"")
             "call" -> say("позвоню ${s("contact")}", "call ${s("contact")}")
             "open_settings" -> say("открою настройки «${s("screen")}»", "open ${s("screen")} settings")
             "find_nearby" -> say("найду рядом: ${s("query")}", "find nearby: ${s("query")}")
             "web_search" -> say("найду в интернете: ${s("question")}", "look up: ${s("question")}")
             "create_note" -> say("заметка «${s("text")}»", "a note \"${s("text")}\"")
-            "camera" -> say("открою камеру", "open the camera")
-            "voice_recorder" -> say("включу диктофон", "start the voice recorder")
+            "camera" -> say("کیمرہ کھولوں گی", "open the camera")
+            "voice_recorder" -> say("آواز ریکارڈر چالو کروں گی", "start the voice recorder")
             "run_mode" -> say("режим ${s("name")}", "${s("name")} mode")
             else -> e.tool
         }
@@ -73,27 +73,27 @@ object ModeSteps {
         val on = state == "on"
         return when (target) {
             "volume" -> when {
-                level != null -> say("громкость $level %", "volume $level%")
-                state == "off" -> say("выключу звук", "mute")
-                state == "up" -> say("громче", "louder")
-                state == "down" -> say("тише", "quieter")
-                else -> say("включу звук", "unmute")
+                level != null -> say("آواز $level فیصد", "volume $level%")
+                state == "off" -> say("آواز بند کروں گی", "mute")
+                state == "up" -> say("آواز بڑھاؤں گی", "louder")
+                state == "down" -> say("آواز گھٹاؤں گی", "quieter")
+                else -> say("آواز چالو کروں گی", "unmute")
             }
-            "dnd" -> if (on) say("«Не беспокоить»", "Do Not Disturb") else say("выключу «Не беспокоить»", "Do Not Disturb off")
+            "dnd" -> if (on) say("«ڈسٹرب نہ کریں»", "Do Not Disturb") else say("«ڈسٹرب نہ کریں» بند کروں گی", "Do Not Disturb off")
             "ringer" -> when (state) {
-                "silent", "off" -> say("полностью беззвучно", "fully silent")
-                "vibrate" -> say("только вибрация", "vibrate only")
-                else -> say("звонок со звуком", "ringer on")
+                "silent", "off" -> say("مکمل خاموش", "fully silent")
+                "vibrate" -> say("صرف وائبریشن", "vibrate only")
+                else -> say("گھنٹی کی آواز چالو", "ringer on")
             }
             "brightness" -> when {
-                level != null -> say("яркость $level %", "brightness $level%")
-                state == "auto" -> say("автояркость", "auto-brightness")
-                state == "up" -> say("ярче", "brighter")
-                else -> say("темнее", "dimmer")
+                level != null -> say("روشنی $level فیصد", "brightness $level%")
+                state == "auto" -> say("خودکار روشنی", "auto-brightness")
+                state == "up" -> say("روشنی بڑھاؤں گی", "brighter")
+                else -> say("روشنی گھٹاؤں گی", "dimmer")
             }
-            "wifi" -> if (on) say("включить Wi-Fi", "Wi-Fi on") else say("выключить Wi-Fi", "Wi-Fi off")
-            "bluetooth" -> if (on) say("включить Bluetooth", "Bluetooth on") else say("выключить Bluetooth", "Bluetooth off")
-            else -> say("настройка телефона", "a phone setting")
+            "wifi" -> if (on) say("Wi-Fi چالو کروں گی", "Wi-Fi on") else say("Wi-Fi بند کروں گی", "Wi-Fi off")
+            "bluetooth" -> if (on) say("Bluetooth چالو کروں گی", "Bluetooth on") else say("Bluetooth بند کروں گی", "Bluetooth off")
+            else -> say("فون کی سیٹنگ", "a phone setting")
         }
     }
 

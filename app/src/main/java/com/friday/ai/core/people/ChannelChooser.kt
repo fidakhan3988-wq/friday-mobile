@@ -110,13 +110,13 @@ object ChannelChooser {
         when (r) {
             Reason.Asked, Reason.SameCountry, Reason.CountryUnknown -> null
             is Reason.AskedButMissing ->
-                if (russian) "${r.channel.label} не установлен" else "${r.channel.label} isn't installed"
-            Reason.UsualForPerson -> if (russian) "как в прошлый раз" else "as last time"
+                if (russian) "${r.channel.label} لگا ہوا نہیں ہے" else "${r.channel.label} isn't installed"
+            Reason.UsualForPerson -> if (russian) "جیسے پچھلی بار" else "as last time"
             is Reason.Abroad -> PhoneNumbers.countryName(r.region, russian).let {
-                if (russian) "номер не местный ($it)" else "the number is abroad ($it)"
+                if (russian) "نمبر مقامی نہیں ہے ($it)" else "the number is abroad ($it)"
             }
             is Reason.RegisteredOn ->
-                if (russian) "у контакта есть ${r.channel.label}" else "they're on ${r.channel.label}"
+                if (russian) "اس رابطے کے پاس ${r.channel.label} ہے" else "they're on ${r.channel.label}"
             Reason.NoMessengerAbroad -> when {
                 call && russian -> "мессенджеров нет, поэтому международный звонок"
                 call -> "no messenger installed, so an international call"

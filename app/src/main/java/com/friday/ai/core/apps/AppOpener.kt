@@ -50,7 +50,7 @@ class AppOpener(private val platform: Platform) {
         if (role != null) {
             // "Браузер" with no browser installed must not open "Browser Cleaner".
             return if (role.resolvable) launch(Target.Role(name), say)
-            else say("Не нашла приложение по умолчанию для «$name»", "No default app for \"$name\"")
+            else say("«$name» کے لیے پہلے سے مقرر ایپ نہیں ملی", "No default app for \"$name\"")
         }
         return when (val match = AppMatcher.match(name, platform.launchable(), hint)) {
             is AppMatch.Found -> launch(Target.App(match.app), say)
@@ -58,7 +58,7 @@ class AppOpener(private val platform: Platform) {
                 "Под «$name» подходят: ${match.labels.joinToString(", ")}. Скажите полное название",
                 "\"$name\" could be ${match.labels.joinToString(", ")}. Say the full name"
             )
-            AppMatch.NotFound -> say("Не нашла приложение «$name»", "App \"$name\" not found on this device")
+            AppMatch.NotFound -> say("«$name» ایپ نہیں ملی", "App \"$name\" not found on this device")
         }
     }
 
@@ -67,25 +67,25 @@ class AppOpener(private val platform: Platform) {
         if (!platform.canStartActivities()) {
             // Android drops a background start without an error; asking once through a notification is honest.
             return if (platform.offer(target)) {
-                say("Android не даёт открыть $label из фона — нажмите уведомление",
+                say("Android پس منظر سے $label کھولنے نہیں دیتا۔ نوٹیفکیشن دبائیں",
                     "Android won't open $label from the background — tap the notification")
             } else {
-                say("Android не даёт открыть $label из фона, а уведомления выключены — откройте его сами",
+                say("Android پس منظر سے $label کھولنے نہیں دیتا، اور نوٹیفکیشن بھی بند ہیں۔ خود کھول لیں",
                     "Android won't open $label from the background and notifications are off — open it yourself")
             }
         }
         return try {
             platform.start(target)
-            say("Открываю $label", "Opening $label")
+            say("$label کھول رہی ہوں", "Opening $label")
         } catch (_: SecurityException) {
-            say("Android не разрешил открыть $label", "Android refused to open $label")
+            say("Android نے $label کھولنے کی اجازت نہیں دی", "Android refused to open $label")
         } catch (_: android.content.ActivityNotFoundException) {
             say(
-                "Не получилось открыть $label — его больше нет на телефоне",
+                "$label نہیں کھل سکا۔ یہ اب فون میں نہیں ہے",
                 "Couldn't open $label — it's no longer installed"
             )
         } catch (_: IllegalStateException) {
-            say("Не получилось открыть $label", "Couldn't open $label")
+            say("$label نہیں کھل سکا", "Couldn't open $label")
         }
     }
 

@@ -30,8 +30,8 @@ class SpeakerGate(
         /**
          * How much below it a command may score right after the owner's
          * wake word passed. The owner was recognised seconds ago and is
-         * plainly the one answering "Слушаю"; scoring the command as strictly
-         * as a stranger's turned them away — "Не узнала голос" on the second
+         * plainly the one answering "سن رہی ہوں"; scoring the command as strictly
+         * as a stranger's turned them away — "آواز پہچانی نہیں گئی" on the second
          * try, after the first had already failed.
          */
         const val COMMAND_SLACK_AFTER_WAKE = 0.1f

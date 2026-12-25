@@ -160,16 +160,16 @@ class ModeEngine(
             com.friday.ai.core.mail.Confirmation.Answer.OTHER -> null
             com.friday.ai.core.mail.Confirmation.Answer.NO -> {
                 proposal = null
-                say("Хорошо, режим остаётся как был.", "OK, the mode stays as it was.")
+                say("ٹھیک ہے، موڈ ویسا ہی رہے گا۔", "OK, the mode stays as it was.")
             }
             com.friday.ai.core.mail.Confirmation.Answer.YES -> {
                 proposal = null
-                val mode = store.byId(p.modeId) ?: return say("Этого режима уже нет.", "That mode is gone.")
+                val mode = store.byId(p.modeId) ?: return say("یہ موڈ اب نہیں ہے۔", "That mode is gone.")
                 val steps = mode.steps.toMutableList()
                 if (p.replaces != null && p.replaces in steps.indices) steps[p.replaces] = p.step else steps += p.step
                 store.put(mode.copy(steps = steps))
                 say(
-                    "Запомнила. Режим ${mode.name}: ${ModeSteps.summary(steps, russian)}.",
+                    "یاد کر لیا۔ ${mode.name} موڈ: ${ModeSteps.summary(steps, russian)}۔",
                     "Got it. ${mode.name} mode: ${ModeSteps.summary(steps, russian)}."
                 )
             }
@@ -213,10 +213,10 @@ class ModeEngine(
         }
         return when (val compiled = compile(name, description)) {
             is ModeCompiler.Result.Failed -> if (compiled.reason == "no_key") {
-                say("Чтобы разобрать описание режима, нужен ключ Groq в настройках.", "I need the Groq key in Settings to understand the mode.")
+                say("موڈ کی تفصیل سمجھنے کے لیے سیٹنگ میں Groq کی چابی چاہیے۔", "I need the Groq key in Settings to understand the mode.")
             } else {
                 say(
-                    "Не поняла, что делать в режиме $name. Опишите конкретнее: что включить, что выключить.",
+                    "سمجھ نہیں آئی کہ $name موڈ میں کیا کرنا ہے۔ صاف بتا دیں، کیا چالو کرنا ہے اور کیا بند کرنا ہے۔",
                     "I couldn't work out what $name mode should do. Say it more concretely: what to turn on or off."
                 )
             }
@@ -225,12 +225,12 @@ class ModeEngine(
                 lastCreated = mode.id to clock()
                 val what = ModeSteps.summary(mode.steps, say.russian)
                 val skipped = if (compiled.skipped.isEmpty()) "" else say(
-                    " Часть описания сделать не умею — её пропустила.",
+                    " تفصیل کا ایک حصہ مجھے نہیں آتا، وہ چھوڑ دیا ہے۔",
                     " Part of it is beyond what I can do, so I left it out."
                 )
-                val head = if (replaced) say("Обновила режим $name", "Updated $name mode") else say("Режим $name", "$name mode")
+                val head = if (replaced) say("$name موڈ بدل دیا", "Updated $name mode") else say("$name موڈ", "$name mode")
                 say(
-                    "$head: $what.$skipped Скажите «режим $name», чтобы включить, или «отмена», если я поняла не так.",
+                    "$head: $what۔$skipped چالو کرنے کے لیے «$name موڈ» کہیں، یا اگر میں غلط سمجھی ہوں تو «منسوخ» کہیں۔",
                     "$head: $what.$skipped Say \"$name mode\" to start it, or \"cancel\" if I got it wrong."
                 )
             }
@@ -251,19 +251,19 @@ class ModeEngine(
         store.put(
             mode.copy(undo = mode.undo ?: undo, lastRunAt = clock(), runCount = mode.runCount + 1)
         )
-        val reply = say("Режим ${mode.name}. ", "${mode.name} mode. ") + sentences(messages)
+        val reply = say("${mode.name} موڈ۔ ", "${mode.name} mode. ") + sentences(messages)
         return if (automatic) reply else reply + habitQuestion(mode, say)
     }
 
     // --- NFC tags ---------------------------------------------------------------
 
     private fun tag(id: String, say: Say): String {
-        val mode = store.byId(id) ?: return say("Этого режима уже нет.", "That mode is gone.")
+        val mode = store.byId(id) ?: return say("یہ موڈ اب نہیں ہے۔", "That mode is gone.")
         val tags = nfc?.takeIf { it.available() }
-            ?: return say("NFC выключен или его нет — включите NFC в настройках и скажите ещё раз.", "NFC is off or missing — turn it on and say it again.")
+            ?: return say("NFC بند ہے یا ہے ہی نہیں۔ سیٹنگ میں NFC چالو کر کے دوبارہ کہیں۔", "NFC is off or missing — turn it on and say it again.")
         tags.startWriting(mode.id, mode.name)
         return say(
-            "Поднесите NFC-метку к задней панели телефона. Потом касание метки будет включать и выключать режим ${mode.name}.",
+            "NFC ٹیگ فون کے پیچھے لگائیں۔ پھر ٹیگ لگانے سے ${mode.name} موڈ چالو اور بند ہوگا۔",
             "Hold an NFC tag to the back of the phone. Touching it will then turn ${mode.name} mode on and off."
         )
     }
@@ -276,7 +276,7 @@ class ModeEngine(
     suspend fun toggle(modeId: String, russian: Boolean, runner: suspend (CommandResult) -> String): String {
         val say = Say(russian)
         val mode = store.byId(modeId) ?: return say(
-            "Эта метка была для режима, которого больше нет.", "This tag was for a mode that no longer exists."
+            "یہ ٹیگ اس موڈ کا تھا جو اب نہیں ہے۔", "This tag was for a mode that no longer exists."
         )
         return if (mode.active) exit(mode, say, runner)
         else run(mode, say, runner, automatic = true, steps = mode.steps.filterNot { it.tool in NEEDS_OWNER })
@@ -285,12 +285,12 @@ class ModeEngine(
     // --- events --------------------------------------------------------------
 
     private suspend fun onEvent(request: CommandResult.Mode.OnEvent, say: Say): String {
-        val mode = store.byId(request.id) ?: return say("Этого режима уже нет.", "That mode is gone.")
-        val timetable = schedules ?: return say("Недоступно.", "Not available.")
-        val trigger = Trigger.of(request.trigger) ?: return say("Не поняла, при чём включать.", "I didn't get the trigger.")
+        val mode = store.byId(request.id) ?: return say("یہ موڈ اب نہیں ہے۔", "That mode is gone.")
+        val timetable = schedules ?: return say("یہ سہولت نہیں ہے۔", "Not available.")
+        val trigger = Trigger.of(request.trigger) ?: return say("سمجھ نہیں آئی کہ کس چیز پر چالو کرنا ہے۔", "I didn't get the trigger.")
         if (!request.exit && mode.steps.any { it.tool in NEEDS_OWNER }) {
             return say(
-                "В режиме ${mode.name} есть звонок или сообщение — сам по себе, без вас, такой режим я не запускаю.",
+                "${mode.name} موڈ میں کال یا پیغام ہے۔ ایسا موڈ میں خود سے، آپ کے بغیر، نہیں چلاتی۔",
                 "${mode.name} mode calls or messages someone, so I won't start it by itself."
             )
         }
@@ -298,15 +298,15 @@ class ModeEngine(
             Trigger.CHARGER -> "" to ""
             Trigger.BLUETOOTH -> bluetoothDevice(request.target, say) ?: return bluetoothHelp(request.target, say)
             Trigger.WIFI -> links?.wifi()?.let { it to "" } ?: return say(
-                "Подключитесь к этой сети Wi-Fi и скажите ещё раз — и проверьте, что геопозиция включена: без неё Android не называет сеть.",
+                "اس Wi-Fi سے جڑ کر دوبارہ کہیں۔ اور دیکھ لیں کہ لوکیشن چالو ہو، اس کے بغیر Android نیٹ ورک کا نام نہیں بتاتا۔",
                 "Connect to that Wi-Fi network and say it again, with location on — Android won't name the network without it."
             )
         }
         val event = timetable.addEvent(mode.id, trigger, value, request.onConnect, request.exit)
-        val verb = if (request.exit) say("выключать", "turn off") else say("включать", "turn on")
+        val verb = if (request.exit) say("بند", "turn off") else say("چالو", "turn on")
         val described = describeEvent(event, say.russian)
         val gap = if (described.startsWith("когда") || described.startsWith("when")) ", " else " "
-        return say("Буду $verb режим ${mode.name}", "I'll $verb ${mode.name} mode") + gap + described + "." + note
+        return say("میں ${mode.name} موڈ $verb کروں گی", "I'll $verb ${mode.name} mode") + gap + described + "." + note
     }
 
     /** The device "к машине" means: a paired one by name, else the one connected right now. */
@@ -315,19 +315,19 @@ class ModeEngine(
         if (!bt.permitted) return null
         EventPhrases.device(target, bt.paired)?.let { return it to "" }
         val connected = bt.connected.singleOrNull() ?: return null
-        return connected to say(" Взяла то, что подключено сейчас: «$connected».", " I took what's connected now: \"$connected\".")
+        return connected to say(" جو ابھی جڑا ہوا ہے وہی لے لیا ہے: «$connected»۔", " I took what's connected now: \"$connected\".")
     }
 
     private suspend fun bluetoothHelp(target: String, say: Say): String {
         val bt = links?.bluetooth()
         return if (bt != null && !bt.permitted) {
             say(
-                "Нужно разрешение «Устройства поблизости», чтобы видеть Bluetooth. Включите его в Диагностике и скажите ещё раз.",
+                "Bluetooth دیکھنے کے لیے «قریبی ڈیوائس» کی اجازت چاہیے۔ ڈائیگناسٹک میں اسے چالو کر کے دوبارہ کہیں۔",
                 "I need the Nearby devices permission to see Bluetooth. Turn it on in Diagnostics and say it again."
             )
         } else {
             say(
-                "Не знаю, какое устройство — «$target». Подключитесь к нему и скажите это ещё раз.",
+                "نہیں معلوم کہ «$target» کون سی ڈیوائس ہے۔ اس سے جڑ کر یہ دوبارہ کہیں۔",
                 "I don't know which device \"$target\" is. Connect to it and say it again."
             )
         }
@@ -357,33 +357,33 @@ class ModeEngine(
     // --- schedules ---------------------------------------------------------
 
     private suspend fun schedule(request: CommandResult.Mode.Schedule, say: Say): String {
-        val mode = store.byId(request.id) ?: return say("Этого режима уже нет.", "That mode is gone.")
-        val timetable = schedules ?: return say("Расписания недоступны.", "Schedules aren't available.")
-        val verb = if (request.exit) say("выключать", "turn off") else say("включать", "turn on")
+        val mode = store.byId(request.id) ?: return say("یہ موڈ اب نہیں ہے۔", "That mode is gone.")
+        val timetable = schedules ?: return say("وقت مقرر کرنے کی سہولت نہیں ہے۔", "Schedules aren't available.")
+        val verb = if (request.exit) say("بند", "turn off") else say("چالو", "turn on")
         scheduleRefusal(request, mode, verb, say)?.let { return it }
         val time = java.time.LocalTime.of(request.hour ?: 0, request.minute ?: 0)
         val s = timetable.set(mode.id, request.exit, time, Days.of(request.days))
-        return say("Буду $verb режим ${mode.name} ", "I'll $verb ${mode.name} mode ") +
+        return say("میں ${mode.name} موڈ $verb کروں گی ", "I'll $verb ${mode.name} mode ") +
             ScheduleMath.describe(s.days, s.time, say.russian) + "."
     }
 
     /** Why [request] can't be scheduled as it is: no time said, or a mode that acts towards people. */
     private fun scheduleRefusal(request: CommandResult.Mode.Schedule, mode: Mode, verb: String, say: Say): String? = when {
         request.hour == null || request.minute == null -> say(
-            "Во сколько $verb режим ${mode.name}? Скажите целиком, например: «$verb режим ${mode.name} каждый день в 23:00».",
+            "کس وقت ${mode.name} موڈ $verb کروں؟ پورا کہیں، جیسے: «${mode.name} موڈ ہر دن 23:00 پر $verb کرو»۔",
             "At what time should I $verb ${mode.name} mode? For example: \"$verb ${mode.name} mode every day at 11 pm\"."
         )
         !request.exit && mode.steps.any { it.tool in NEEDS_OWNER } -> say(
-            "В режиме ${mode.name} есть звонок или сообщение — сам по себе, без вас, такой режим я не запускаю.",
+            "${mode.name} موڈ میں کال یا پیغام ہے۔ ایسا موڈ میں خود سے، آپ کے بغیر، نہیں چلاتی۔",
             "${mode.name} mode calls or messages someone, so I won't start it on a timer with nobody there."
         )
         else -> null
     }
 
     private suspend fun unschedule(id: String, say: Say): String {
-        val mode = store.byId(id) ?: return say("Этого режима уже нет.", "That mode is gone.")
+        val mode = store.byId(id) ?: return say("یہ موڈ اب نہیں ہے۔", "That mode is gone.")
         schedules?.clear(id)
-        return say("Режим ${mode.name} больше не включается по расписанию.", "${mode.name} mode no longer runs on a schedule.")
+        return say("${mode.name} موڈ اب مقرر وقت پر چالو نہیں ہوگا۔", "${mode.name} mode no longer runs on a schedule.")
     }
 
     /**
@@ -419,7 +419,7 @@ class ModeEngine(
         habit = HabitOffer(mode.id, time, clock())
         val at = "%d:%02d".format(time.hour, time.minute)
         return say(
-            " Вы включаете его около $at уже не первый день — включать каждый день в $at само?",
+            " آپ اسے کئی دن سے $at کے قریب چالو کر رہے ہیں۔ کیا ہر دن $at پر خود چالو کر دوں؟",
             " You've been turning it on around $at for a few days — start it every day at $at by itself?"
         )
     }
@@ -431,11 +431,11 @@ class ModeEngine(
             com.friday.ai.core.mail.Confirmation.Answer.OTHER -> null
             com.friday.ai.core.mail.Confirmation.Answer.NO -> {
                 habit = null
-                say("Хорошо, только когда скажете.", "OK, only when you say so.")
+                say("ٹھیک ہے، صرف جب آپ کہیں گے۔", "OK, only when you say so.")
             }
             com.friday.ai.core.mail.Confirmation.Answer.YES -> {
                 habit = null
-                val mode = store.byId(offer.modeId) ?: return say("Этого режима уже нет.", "That mode is gone.")
+                val mode = store.byId(offer.modeId) ?: return say("یہ موڈ اب نہیں ہے۔", "That mode is gone.")
                 schedule(CommandResult.Mode.Schedule(mode.id, false, offer.time.hour, offer.time.minute, Days.mask(Days.ALL)), say)
             }
         }
@@ -453,11 +453,11 @@ class ModeEngine(
         runner: suspend (CommandResult) -> String
     ): String {
         lastRun = null
-        val mode = store.byId(request.id) ?: return say("Этого режима уже нет.", "That mode is gone.")
+        val mode = store.byId(request.id) ?: return say("یہ موڈ اب نہیں ہے۔", "That mode is gone.")
         val command = router(request.instead)
         if (command is CommandResult.ChatMessage || command is CommandResult.Mode) {
             return say(
-                "Скажите, что сделать вместо этого, например «нет, включи lo-fi».",
+                "بتا دیں کہ اس کے بدلے کیا کروں، جیسے «نہیں، lo-fi چلاؤ»۔",
                 "Tell me what to do instead, e.g. \"no, play lo-fi\"."
             )
         }
@@ -477,11 +477,11 @@ class ModeEngine(
         val question = if (replaces != null) {
             val old = ModeSteps.describe(mode.steps[replaces], say.russian)
             say(
-                " Запомнить это для режима ${mode.name} вместо «$old»?",
+                " کیا یہ ${mode.name} موڈ میں «$old» کے بدلے یاد کر لوں؟",
                 " Keep this in ${mode.name} mode instead of \"$old\"?"
             )
         } else {
-            say(" Добавить это в режим ${mode.name}?", " Add this to ${mode.name} mode?")
+            say(" کیا یہ ${mode.name} موڈ میں شامل کر دوں؟", " Add this to ${mode.name} mode?")
         }
         return reply.trim().let { if (it.last() in ".!?…") it else "$it." } + question
     }
@@ -498,16 +498,16 @@ class ModeEngine(
     }
 
     private suspend fun add(rest: String, say: Say): String {
-        val (mode, what) = split(rest) ?: return say("Не поняла, в какой режим добавить.", "Which mode should I add it to?")
+        val (mode, what) = split(rest) ?: return say("سمجھ نہیں آئی کہ کس موڈ میں شامل کرنا ہے۔", "Which mode should I add it to?")
         return when (val compiled = compile(mode.name, what)) {
             is ModeCompiler.Result.Failed -> say(
-                "Не поняла, что добавить в режим ${mode.name}.", "I couldn't work out what to add to ${mode.name} mode."
+                "سمجھ نہیں آئی کہ ${mode.name} موڈ میں کیا شامل کرنا ہے۔", "I couldn't work out what to add to ${mode.name} mode."
             )
             is ModeCompiler.Result.Steps -> {
                 val steps = mode.steps + compiled.steps
                 store.put(mode.copy(steps = steps, description = mode.description + "; " + what))
                 say(
-                    "Добавила в режим ${mode.name}: ${ModeSteps.summary(compiled.steps, say.russian)}. Теперь в нём: ${ModeSteps.summary(steps, say.russian)}.",
+                    "${mode.name} موڈ میں شامل کر دیا: ${ModeSteps.summary(compiled.steps, say.russian)}۔ اب اس میں یہ ہے: ${ModeSteps.summary(steps, say.russian)}۔",
                     "Added to ${mode.name} mode: ${ModeSteps.summary(compiled.steps, say.russian)}. Now it does: ${ModeSteps.summary(steps, say.russian)}."
                 )
             }
@@ -521,25 +521,25 @@ class ModeEngine(
         }
         val best = scored.maxByOrNull { it.second }?.takeIf { it.second >= MIN_STEP_MATCH }
             ?: return say(
-                "В режиме ${mode.name} такого нет. В нём: ${ModeSteps.summary(mode.steps, say.russian)}.",
+                "${mode.name} موڈ میں ایسا کچھ نہیں ہے۔ اس میں یہ ہے: ${ModeSteps.summary(mode.steps, say.russian)}۔",
                 "${mode.name} mode has no such step. It does: ${ModeSteps.summary(mode.steps, say.russian)}."
             )
         val steps = mode.steps.filterIndexed { i, _ -> i != best.first }
         store.put(mode.copy(steps = steps))
         val removed = ModeSteps.describe(mode.steps[best.first], say.russian)
-        val left = if (steps.isEmpty()) say("В режиме больше ничего нет.", "Nothing is left in it.")
-        else say("Осталось: ${ModeSteps.summary(steps, say.russian)}.", "Left: ${ModeSteps.summary(steps, say.russian)}.")
-        return say("Убрала из режима ${mode.name}: $removed. ", "Removed from ${mode.name} mode: $removed. ") + left
+        val left = if (steps.isEmpty()) say("موڈ میں اب کچھ نہیں رہا۔", "Nothing is left in it.")
+        else say("باقی یہ رہا: ${ModeSteps.summary(steps, say.russian)}۔", "Left: ${ModeSteps.summary(steps, say.russian)}.")
+        return say("${mode.name} موڈ سے ہٹا دیا: $removed۔ ", "Removed from ${mode.name} mode: $removed. ") + left
     }
 
     private suspend fun exit(mode: Mode, say: Say, runner: suspend (CommandResult) -> String): String {
-        val undo = mode.undo ?: return say("Режим ${mode.name} сейчас не включён.", "${mode.name} mode isn't on.")
+        val undo = mode.undo ?: return say("${mode.name} موڈ ابھی چالو نہیں ہے۔", "${mode.name} mode isn't on.")
         val (messages, _) = carryOut(undo, say, runner)
         store.put(mode.copy(undo = null))
         return if (messages.isEmpty()) {
-            say("Режим ${mode.name} выключен — возвращать было нечего.", "${mode.name} mode is off — nothing to put back.")
+            say("${mode.name} موڈ بند ہے، واپس کرنے کو کچھ نہیں تھا۔", "${mode.name} mode is off — nothing to put back.")
         } else {
-            say("Режим ${mode.name} выключен. ", "${mode.name} mode is off. ") + sentences(messages)
+            say("${mode.name} موڈ بند ہے۔ ", "${mode.name} mode is off. ") + sentences(messages)
         }
     }
 
@@ -553,7 +553,7 @@ class ModeEngine(
         val undo = ArrayDeque<ActionEnvelope>()
         steps.forEach { step ->
             when (val c = (AgentTools.interpret(step.tool, step.args, now()) as? AgentTools.Call.Command)?.command) {
-                null -> messages += say("Шаг «${ModeSteps.describe(step, say.russian)}» не выполнить", "Couldn't do \"${ModeSteps.describe(step, say.russian)}\"")
+                null -> messages += say("«${ModeSteps.describe(step, say.russian)}» والا قدم نہیں ہو سکا", "Couldn't do \"${ModeSteps.describe(step, say.russian)}\"")
                 is CommandResult.DeviceControl -> {
                     val result = device.apply(c.action, c.level, say.russian)
                     messages += result.message
@@ -571,26 +571,26 @@ class ModeEngine(
     }
 
     private fun describe(mode: Mode, say: Say): String {
-        val state = if (mode.active) say("Сейчас включён.", "It's on now.") else say("Сейчас выключен.", "It's off now.")
-        return say("Режим ${mode.name}: ", "${mode.name} mode: ") + ModeSteps.summary(mode.steps, say.russian) + ". " + state
+        val state = if (mode.active) say("ابھی چالو ہے۔", "It's on now.") else say("ابھی بند ہے۔", "It's off now.")
+        return say("${mode.name} موڈ: ", "${mode.name} mode: ") + ModeSteps.summary(mode.steps, say.russian) + ". " + state
     }
 
     private suspend fun delete(mode: Mode, say: Say): String {
         store.delete(mode.id)
         schedules?.clear(mode.id)
         val note = if (mode.active) {
-            say(" Настройки, которые он менял, оставила как есть.", " The settings it changed stay as they are.")
+            say(" جو سیٹنگ اس نے بدلی تھیں، وہ ویسے ہی چھوڑ دی ہیں۔", " The settings it changed stay as they are.")
         } else {
             ""
         }
-        return say("Удалила режим ${mode.name}.", "Deleted ${mode.name} mode.") + note
+        return say("${mode.name} موڈ مٹا دیا۔", "Deleted ${mode.name} mode.") + note
     }
 
     private suspend fun cancel(id: String, say: Say): String {
-        val mode = store.byId(id) ?: return say("Отменять нечего.", "Nothing to cancel.")
+        val mode = store.byId(id) ?: return say("منسوخ کرنے کو کچھ نہیں ہے۔", "Nothing to cancel.")
         store.delete(id)
         return say(
-            "Убрала режим ${mode.name}. Опишите его ещё раз, по-другому.",
+            "${mode.name} موڈ ہٹا دیا۔ اسے دوبارہ، کسی اور طرح بتا دیں۔",
             "Removed ${mode.name} mode. Describe it again, differently."
         )
     }
@@ -599,16 +599,16 @@ class ModeEngine(
         val modes = store.all()
         if (modes.isEmpty()) {
             return say(
-                "Режимов пока нет. Скажите, например: «создай режим отдыха: беззвучный режим и яркость на минимум».",
+                "ابھی کوئی موڈ نہیں ہے۔ جیسے کہیں: «آرام موڈ بناؤ: خاموش موڈ اور روشنی سب سے کم»۔",
                 "No modes yet. Say, for example: \"create rest mode: silent ringer and lowest brightness\"."
             )
         }
-        val names = modes.joinToString { it.name + if (it.active) say(" (включён)", " (on)") else "" }
-        return say("Ваши режимы: $names.", "Your modes: $names.")
+        val names = modes.joinToString { it.name + if (it.active) say(" (چالو ہے)", " (on)") else "" }
+        return say("آپ کے موڈ یہ ہیں: $names۔", "Your modes: $names.")
     }
 
     private fun missing(name: String, say: Say) = say(
-        "Режима «$name» у меня нет. Скажите «создай режим $name» и что в нём делать.",
+        "میرے پاس «$name» موڈ نہیں ہے۔ «$name موڈ بناؤ» کہیں اور بتا دیں کہ اس میں کیا کرنا ہے۔",
         "There's no \"$name\" mode. Say \"create $name mode\" and what it should do."
     )
 

@@ -71,12 +71,12 @@ object LockPolicy {
 
     /** [Level.SAFE_ONLY]: the owner chose to do this only on an unlocked phone. */
     fun reply(russian: Boolean): String =
-        if (russian) "На заблокированном телефоне я этого не делаю. Разблокируйте его и повторите."
+        if (russian) "بند فون پر میں یہ کام نہیں کرتی۔ فون کھول کر دوبارہ کہیں۔"
         else "I don't do that on a locked phone. Unlock it and say it again."
 
     /** The unlock screen was shown and the phone stayed locked. */
     fun notUnlocked(russian: Boolean): String =
-        if (russian) "Телефон не разблокирован — ничего не сделала."
+        if (russian) "فون نہیں کھلا تھا، اس لیے کچھ نہیں کیا۔"
         else "The phone wasn't unlocked, so I did nothing."
 
     /** The unlock screen could not be shown (full-screen notifications not allowed). */

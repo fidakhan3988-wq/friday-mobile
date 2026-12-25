@@ -15,7 +15,7 @@ object MailSpeech {
     const val NAMED = 3
 
     fun unread(total: Int, newest: List<GmailMessages.Mail>, russian: Boolean): String {
-        if (total <= 0 || newest.isEmpty()) return if (russian) "Новых писем нет." else "No new mail."
+        if (total <= 0 || newest.isEmpty()) return if (russian) "کوئی نئی ای میل نہیں ہے۔" else "No new mail."
         val count = maxOf(total, newest.size)
         val head = if (russian) {
             val noun = BriefComposer.pluralRu(
@@ -52,11 +52,11 @@ object MailSpeech {
     }
 
     fun confirmReply(name: String, subject: String, body: String, russian: Boolean): String =
-        if (russian) "Ответ на «$subject» ($name): «$body». Отправить?"
+        if (russian) "«$subject» کا جواب ($name): «$body»۔ بھیج دوں؟"
         else "Reply to “$subject” ($name): “$body”. Send it?"
 
     fun confirmNew(name: String, address: String, subject: String, body: String, russian: Boolean): String =
-        if (russian) "Новое письмо: $name, $address. Тема «$subject». Текст: «$body». Отправить?"
+        if (russian) "نئی ای میل: $name، $address۔ موضوع «$subject»۔ متن: «$body»۔ بھیج دوں؟"
         else "New email: $name, $address. Subject “$subject”. Text: “$body”. Send it?"
 
     private const val SUBJECT_FALLBACK = 60

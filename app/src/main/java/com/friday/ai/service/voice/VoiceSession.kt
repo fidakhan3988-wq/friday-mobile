@@ -37,7 +37,7 @@ class VoiceSession(
     }
 
     /** Russian answers are off: this app answers in Urdu. */
-    suspend fun russian(): Boolean = false
+    suspend fun russian(): Boolean = true
 
     suspend fun id(): String = memory.getOrCreateSessionId()
 

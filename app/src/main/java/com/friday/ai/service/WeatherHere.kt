@@ -117,7 +117,7 @@ class WeatherHere(
     private suspend fun here(russian: Boolean): WeatherApiService.Place? {
         val fix = lastFix() ?: freshFix() ?: return null
         val name = withContext(Dispatchers.IO) { cityAt(fix, russian) }
-            ?: if (russian) "вашем районе" else "your area"
+            ?: if (russian) "آپ کے علاقے میں" else "your area"
         return WeatherApiService.Place(name, fix.latitude, fix.longitude)
     }
 

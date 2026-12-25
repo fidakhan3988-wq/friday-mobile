@@ -95,13 +95,13 @@ class PeopleDirectory(
     fun notFound(target: String, result: PeopleResolver.Result, russian: Boolean): String = when {
         result is PeopleResolver.Result.Ambiguous && result.candidates.size == 1 ->
             result.candidates.single().name.let {
-                if (russian) "Не нашла «$target». Вы про «$it»? Скажите имя ещё раз."
+                if (russian) "«$target» نہیں ملا۔ کیا آپ کا مطلب «$it» ہے؟ نام دوبارہ کہیں۔"
                 else "No \"$target\". Did you mean $it? Say the name again."
             }
         result is PeopleResolver.Result.Ambiguous ->
-            result.candidates.joinToString(if (russian) " или " else " or ") { it.name }
-                .let { if (russian) "Кого именно: $it?" else "Which one: $it?" }
-        !hasPermission -> if (russian) "Нужен доступ к контактам" else "I need access to your contacts"
+            result.candidates.joinToString(if (russian) " یا " else " or ") { it.name }
+                .let { if (russian) "کس کو: $it؟" else "Which one: $it?" }
+        !hasPermission -> if (russian) "رابطوں تک رسائی چاہیے" else "I need access to your contacts"
         russian -> "Не нашла «$target» в контактах"
         else -> "No contact called \"$target\""
     }
@@ -157,7 +157,7 @@ class Messenger(
         // What a person would actually send: not their own name or the "что" that introduced it.
         val text = said?.let { MessageText.tidy(it, person.name) }
         val choice = choose(person, requested)
-            ?: return if (russian) "У «${person.name}» нет номера" else "${person.name} has no number"
+            ?: return if (russian) "«${person.name}» کا نمبر نہیں ہے" else "${person.name} has no number"
 
         // Asked for by name: that is how this person is reached from now on.
         if (requested != null && requested == choice.channel) {
@@ -172,7 +172,7 @@ class Messenger(
             reply(person, choice, text, pasted = open(choice, text), russian)
         } catch (e: Exception) {
             Log.e(TAG, "Could not open ${choice.channel}: ${e.message}")
-            if (russian) "Не смогла открыть ${choice.channel.label}" else "Couldn't open ${choice.channel.label}"
+            if (russian) "${choice.channel.label} نہیں کھل سکا" else "Couldn't open ${choice.channel.label}"
         }
     }
 

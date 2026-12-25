@@ -17,23 +17,23 @@ object VoiceErrors {
 
     fun spoken(e: Throwable, russian: Boolean): String = when {
         e is GroqApiException && e.modelMissing ->
-            if (russian) "Groq сменил модель, я уже переключилась. Повторите, пожалуйста."
+            if (russian) "Groq نے ماڈل بدل دیا ہے، میں دوسرے پر آ گئی ہوں۔ دوبارہ کہیں۔"
             else "Groq changed its models; I've switched over. Please say that again."
         e is GroqApiException && e.code == UNAUTHORISED ->
-            if (russian) "Ключ Groq не подходит. Проверьте его в настройках."
+            if (russian) "Groq کی چابی ٹھیک نہیں ہے۔ سیٹنگ میں دیکھ لیں۔"
             else "The Groq key was rejected. Please check it in settings."
         e is GroqApiException && e.code == RATE_LIMITED ->
-            if (russian) "Groq просит подождать: исчерпан лимит запросов."
+            if (russian) "Groq کہہ رہا ہے کہ رکیں، درخواستوں کی حد پوری ہو گئی ہے۔"
             else "Groq asks me to wait: the request limit is used up."
         e is IOException ->
-            if (russian) "Не могу связаться с Groq. Проверьте интернет."
+            if (russian) "Groq سے رابطہ نہیں ہو رہا۔ انٹرنیٹ دیکھ لیں۔"
             else "I can't reach Groq. Check the connection."
         else ->
-            if (russian) "Groq не ответил: ${e.message ?: e::class.simpleName}"
+            if (russian) "Groq نے جواب نہیں دیا: ${e.message ?: e::class.simpleName}"
             else "Groq didn't answer: ${e.message ?: e::class.simpleName}"
     }
 
     /** Said when the model answered with nothing at all. */
     fun empty(russian: Boolean): String =
-        if (russian) "Модель ответила пустотой. Попробуйте ещё раз." else "The model came back empty. Please try again."
+        if (russian) "جواب خالی آیا ہے۔ دوبارہ کوشش کریں۔" else "The model came back empty. Please try again."
 }

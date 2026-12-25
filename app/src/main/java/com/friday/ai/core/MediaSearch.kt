@@ -80,7 +80,7 @@ class MediaSearch(
     suspend fun play(query: String, kind: MediaKind, appHint: String?, russian: Boolean): String {
         val apps = device.apps().let { if (kind == MediaKind.MUSIC) it.music else it.video }
         val app = Chooser.choose(kind, apps, appHint, prefDao.get(usualKey(kind)))
-            ?: return if (russian) "Не нашла, чем это воспроизвести" else "No app to play that"
+            ?: return if (russian) "یہ چلانے کے لیے کوئی ایپ نہیں ملی" else "No app to play that"
         // Named by the user: their choice for this kind of thing from now on.
         if (appHint != null) prefDao.set(UserPreferenceEntity(usualKey(kind), app.packageName))
 
@@ -94,13 +94,13 @@ class MediaSearch(
         val search = Intent(Intent.ACTION_SEARCH).setPackage(app.packageName).putExtra(SearchManager.QUERY, query)
         return if (search.resolveActivity(pm) != null) {
             context.startActivity(search.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            if (russian) "Открыла поиск «$query» в ${app.label} — выберите, что включить"
+            if (russian) "${app.label} میں «$query» کی تلاش کھول دی ہے، جو چلانا ہے وہ چن لیں"
             else "Opened a search for \"$query\" in ${app.label} — pick what to play"
         } else {
             pm.getLaunchIntentForPackage(app.packageName)?.let {
                 context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
-            if (russian) "${app.label} не принимает поиск извне — открыла его, найдите «$query» сами"
+            if (russian) "${app.label} باہر سے تلاش قبول نہیں کرتا۔ ایپ کھول دی ہے، «$query» خود تلاش کر لیں"
             else "${app.label} doesn't take searches from other apps — opened it for you to find \"$query\""
         }
     }

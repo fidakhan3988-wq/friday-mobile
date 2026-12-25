@@ -114,11 +114,11 @@ class WeatherApiService private constructor(
             val lo = Math.round(minTemp).toInt()
             val hi = Math.round(maxTemp).toInt()
             val day = when (dayOffset) {
-                1 -> if (russian) "Завтра" else "Tomorrow"
-                2 -> if (russian) "Послезавтра" else "The day after tomorrow"
-                else -> if (russian) "Сегодня" else "Today"
+                1 -> if (russian) "کل" else "Tomorrow"
+                2 -> if (russian) "پرسوں" else "The day after tomorrow"
+                else -> if (russian) "آج" else "Today"
             }
-            return if (russian) "$day в $place $condition, от $lo° до $hi°."
+            return if (russian) "$day کو $place میں $condition، $lo° سے $hi° تک۔"
             else "$day in $place: $condition, $lo° to $hi°."
         }
     }

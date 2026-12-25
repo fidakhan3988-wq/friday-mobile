@@ -29,7 +29,7 @@ object MusicApps {
             listOf("яндекс музыка", "яндекс музыке", "яндекс мьюзик", "яндекс")
         ),
         // Deliberately no plain YouTube and no VK. They hold media sessions,
-        // so "следующий трек" still reaches them — but naming them means "open
+        // so "اگلا ٹریک" still reaches them — but naming them means "open
         // the app", not "play music", and listing them turned "запусти ютуб"
         // into a playback command.
         Player("com.soundcloud.android", "SoundCloud", listOf("soundcloud", "саундклауд")),
