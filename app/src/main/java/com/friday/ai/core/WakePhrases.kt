@@ -28,15 +28,20 @@ object WakePhrases {
         "пятница", "пятницы", "пятнице", "пятницу", "пятнеца", "пятниц"
     )
 
+    /** The Urdu name, when a recogniser returns Urdu script. */
+    private val URDU_NAME = listOf(
+        "فرائیڈے", "فرائڈے", "فرائیڈی", "فرائڈی", "فرائیڈ", "فرائڈ"
+    )
+
     /** Optional politeness before the name: "окей пятница", "hey friday". */
     private val ATTENTION_PREFIXES = listOf(
-        "окей", "оке", "ок", "привет", "слушай", "эй", "hey", "ok", "okay", "hi"
+        "окей", "оке", "ок", "привет", "слушай", "эй", "hey", "ok", "okay", "hi", "اوکے", "سنو", "اے", "ہیلو"
     )
 
 
     /** Every accepted name, longest first so "фрайдей" wins over "фрай". */
     private val ALL_NAMES: List<String> =
-        (ENGLISH_NAME + RUSSIAN_NAME).sortedByDescending { it.length }
+        (ENGLISH_NAME + RUSSIAN_NAME + URDU_NAME).sortedByDescending { it.length }
 
     /**
      * Words handed to Vosk as a decoding grammar.
@@ -95,16 +100,17 @@ object WakePhrases {
         val words = normalize(heard)
         val candidate = nameIndex(words)?.let { words[it] } ?: return null
         return when {
+            URDU_NAME.any { candidate.startsWith(it) } -> Language.URDU
             RUSSIAN_NAME.any { candidate.startsWith(it) } -> Language.RUSSIAN
             else -> Language.ENGLISH
         }
     }
 
-    enum class Language { RUSSIAN, ENGLISH }
+    enum class Language { RUSSIAN, ENGLISH, URDU }
 
     private val leadingCall = Regex(
-        "^\\s*(?:(?:окей|оке|ок|привет|слушай|эй|hey|ok|okay|hi)[\\s,!.]+)?" +
-            "(?:пятниц\\p{L}*|пятнец\\p{L}*|фрайд\\p{L}*|фрэйди|фрейди|friday)[\\s,!.:;—–-]*",
+        "^\\s*(?:(?:окей|оке|ок|привет|слушай|эй|hey|ok|okay|hi|اوکے|سنو|اے|ہیلو)[\\s,!.]+)?" +
+            "(?:пятниц\\p{L}*|пятнец\\p{L}*|фрайд\\p{L}*|фрэйди|фрейди|friday|فرائیڈے|فرائڈے|فرائیڈی|فرائڈی|فرائیڈ|فرائڈ)[\\s,!.:;—–-]*",
         RegexOption.IGNORE_CASE
     )
 

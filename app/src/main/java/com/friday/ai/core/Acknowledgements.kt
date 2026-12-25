@@ -14,21 +14,15 @@ package com.friday.ai.core
 class Acknowledgements(private val random: () -> Double = Math::random) {
 
     companion object {
-        private val RUSSIAN = listOf(
-            "К вашим услугам, сэр",
-            "Слушаю вас, сэр",
-            "Чем могу помочь?",
-            "Да, сэр?"
-        )
-        private val ENGLISH = listOf(
-            "At your service, sir",
-            "Yes, sir?",
-            "How can I help?",
-            "Listening"
+        private val URDU = listOf(
+            "جی سر؟",
+            "حاضر ہوں سر",
+            "سن رہی ہوں",
+            "میں کیا مدد کروں؟"
         )
 
         /** Every greeting, for synthesising them before they are needed. */
-        val all: List<String> get() = RUSSIAN + ENGLISH
+        val all: List<String> get() = URDU
     }
 
     private var lastSpoken: String? = null
@@ -39,7 +33,12 @@ class Acknowledgements(private val random: () -> Double = Math::random) {
      * assistant sound like a doorbell.
      */
     fun next(language: WakePhrases.Language?): String {
-        val pool = if (language == WakePhrases.Language.ENGLISH) ENGLISH else RUSSIAN
+        val pool = when (language) {
+            WakePhrases.Language.URDU -> URDU
+            WakePhrases.Language.ENGLISH -> URDU
+            WakePhrases.Language.RUSSIAN -> URDU
+            null -> URDU
+        }
         val choices = pool.filter { it != lastSpoken }.ifEmpty { pool }
         val picked = choices[(random() * choices.size).toInt().coerceIn(0, choices.lastIndex)]
         lastSpoken = picked

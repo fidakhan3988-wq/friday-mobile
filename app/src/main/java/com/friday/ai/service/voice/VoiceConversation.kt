@@ -107,7 +107,7 @@ class VoiceConversation(
                 io.speaker.stop()
                 speaking = false
             }
-            io.notifier.update("Listening...")
+            io.notifier.update("سن رہی ہوں...")
 
             // Cutting Friday off and then being greeted would be absurd —
             // that user already knows they were heard.
@@ -175,7 +175,7 @@ class VoiceConversation(
         }
         val apiKey = session.apiKey()
         if (apiKey.isBlank()) {
-            io.overlay.error("Не задан ключ Groq — откройте настройки Friday", ERROR_MS)
+            io.overlay.error("Groq کی چابی نہیں لگی، ترتیبات کھولیں", ERROR_MS)
             return
         }
 
@@ -196,10 +196,11 @@ class VoiceConversation(
     }
 
     private suspend fun transcriptionLanguage(heard: String): String? = when (WakePhrases.detectLanguage(heard)) {
-        WakePhrases.Language.ENGLISH -> null
+        WakePhrases.Language.ENGLISH -> "ur"
         WakePhrases.Language.RUSSIAN -> "ru"
+        WakePhrases.Language.URDU -> "ur"
         // The side button, the tile: no name was said, so the owner's usual language.
-        null -> if (session.russian()) "ru" else null
+        null -> "ur"
     }
 
     private suspend fun next(
