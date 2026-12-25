@@ -204,8 +204,7 @@ class FridayAgent(
      * to the result itself does. The language is the one the user just used.
      */
     private fun languageNote(said: String): String {
-        val russian = said.any { it in 'а'..'я' || it in 'А'..'Я' || it == 'ё' || it == 'Ё' }
-        return if (russian) "\n(Tell the user in Russian.)" else "\n(Tell the user in English.)"
+        return "\n(Tell the user in Urdu script, in simple easy words.)"
     }
 
     /**

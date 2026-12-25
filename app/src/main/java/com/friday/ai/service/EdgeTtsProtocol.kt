@@ -43,11 +43,9 @@ object EdgeTtsProtocol {
     private const val WIN_EPOCH_SECONDS = 11_644_473_600L
     private const val AUDIO_DELIMITER = "Path:audio\r\n"
 
-    // Female, because Friday is: every phrase she says about herself is in
-    // the feminine ("не расслышала", "отправила"), and a male voice saying
-    // them sounded wrong. The English voice is Irish, like F.R.I.D.A.Y.'s in
-    // the films. Both names checked against Edge's published voice list.
-    const val VOICE_RU = "ru-RU-SvetlanaNeural"
+    // Female voices. The Urdu voice is Pakistani. The English voice is
+    // Irish, like Friday in the films. Both names checked against
+    // the published voice list.
     const val VOICE_EN = "en-IE-EmilyNeural"
     const val VOICE_UR = "ur-PK-UzmaNeural"
     
@@ -134,12 +132,9 @@ object EdgeTtsProtocol {
         return digest.joinToString("") { "%02x".format(it) } + ".mp3"
     }
 
-    /** Picks a voice by script, so a Russian reply isn't read with an English accent. */
+    /** Picks a voice by script, so an Urdu reply is read with an Urdu voice. */
     fun detectVoice(text: String): String {
-        val cyrillic = text.count { it in 'Ѐ'..'ӿ' }
-        val latin = text.count { it in 'A'..'Z' || it in 'a'..'z' }
        if (text.any { it in '\u0600'..'\u06FF' }) return VOICE_UR
-        if (cyrillic > latin) return VOICE_RU
         return VOICE_EN
     }
 }

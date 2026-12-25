@@ -94,11 +94,11 @@ class SystemTtsSpeaker(context: Context) {
         }
     }
 
-    /** Picks a voice language so Russian isn't read with an English accent. */
+    /** Picks a voice language so Urdu is not read with an English accent. */
     private fun applyLanguageFor(text: String) {
-        val cyrillic = text.count { it in 'Ѐ'..'ӿ' }
+        val urdu = text.count { it.code in 0x0600..0x06FF }
         val latin = text.count { it in 'A'..'Z' || it in 'a'..'z' }
-        val locale = if (cyrillic > latin) Locale("ru", "RU") else Locale.US
+        val locale = if (urdu > 0) Locale("ur", "PK") else Locale.US
 
         val status = runCatching { tts.setLanguage(locale) }.getOrNull()
         if (status == TextToSpeech.LANG_MISSING_DATA || status == TextToSpeech.LANG_NOT_SUPPORTED) {
