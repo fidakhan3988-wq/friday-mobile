@@ -97,8 +97,8 @@ class EdgeTtsProtocolTest {
     }
 
     @Test
-    fun `russian text selects the russian voice`() {
-        assertEquals(EdgeTtsProtocol.VOICE_RU, EdgeTtsProtocol.detectVoice("Привет, как дела?"))
+    fun `urdu text selects the urdu voice`() {
+        assertEquals(EdgeTtsProtocol.VOICE_UR, EdgeTtsProtocol.detectVoice("السلام علیکم، آپ کیسے ہیں؟"))
     }
 
     @Test
@@ -108,9 +108,9 @@ class EdgeTtsProtocolTest {
 
     @Test
     fun `punctuation and digits do not sway voice detection`() {
-        // Previously the latin counter used the range 'A'..'z', which also
-        // swept up [ \ ] ^ _ ` and could outvote real Cyrillic letters.
-        assertEquals(EdgeTtsProtocol.VOICE_RU, EdgeTtsProtocol.detectVoice("Готово: 100% [___]"))
+        // Digits and punctuation must not hide
+        // real Urdu letters.
+        assertEquals(EdgeTtsProtocol.VOICE_UR, EdgeTtsProtocol.detectVoice("تیار ہے: 100% [___]"))
     }
 
     @Test
