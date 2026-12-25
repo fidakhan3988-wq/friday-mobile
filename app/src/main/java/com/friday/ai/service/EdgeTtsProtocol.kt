@@ -138,6 +138,8 @@ object EdgeTtsProtocol {
     fun detectVoice(text: String): String {
         val cyrillic = text.count { it in 'Ѐ'..'ӿ' }
         val latin = text.count { it in 'A'..'Z' || it in 'a'..'z' }
-       if (text.any { it in '\u0600'..'\u06FF' }) return VOICE_UR; return if (cyrillic > latin) VOICE_RU else VOICE_EN
+       if (text.any { it in '\u0600'..'\u06FF' }) return VOICE_UR
+        if (cyrillic > latin) return VOICE_RU
+        return VOICE_EN
     }
 }
