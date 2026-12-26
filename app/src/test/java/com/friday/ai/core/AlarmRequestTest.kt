@@ -62,14 +62,14 @@ class AlarmRequestTest {
         // At 07:00 the Clock's "08:00" is today, not tomorrow.
         val a = parse("поставь будильник в 8 утра на завтра", earlyMorning)!!
         assertEquals(LocalDate.of(2026, 10, 6), a.date)
-        assertTrue(AlarmRequest.wrongDay(a, earlyMorning, russian = true).contains("не тот день"))
+        assertTrue(AlarmRequest.wrongDay(a, earlyMorning, russian = true).contains("غلط دن"))
     }
 
     @Test
     fun `a time already gone today is said so`() {
         val a = parse("поставь будильник сегодня в 7", LocalDateTime.of(2026, 10, 5, 9, 0))!!
         assertEquals(LocalDate.of(2026, 10, 5), a.date)
-        assertTrue(AlarmRequest.wrongDay(a, LocalDateTime.of(2026, 10, 5, 9, 0), true).contains("уже прошло"))
+        assertTrue(AlarmRequest.wrongDay(a, LocalDateTime.of(2026, 10, 5, 9, 0), true).contains("گزر چکا ہے"))
     }
 
     @Test
@@ -101,10 +101,10 @@ class AlarmRequestTest {
 
     @Test
     fun `only a confirmed alarm is reported as set`() {
-        assertTrue(AlarmRequest.reply(LocalTime.of(8, 0), Check.CONFIRMED, true).contains("поставлен"))
+        assertTrue(AlarmRequest.reply(LocalTime.of(8, 0), Check.CONFIRMED, true).contains("لگا دیا گیا ہے"))
         listOf(Check.UNVERIFIABLE, Check.MISSING).forEach {
             val r = AlarmRequest.reply(LocalTime.of(8, 0), it, true)
-            assertTrue(r, !r.contains("поставлен"))
+            assertTrue(r, !r.contains("لگا دیا گیا ہے"))
             assertTrue(r, r.contains("08:00"))
         }
     }

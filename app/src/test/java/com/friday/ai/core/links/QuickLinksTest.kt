@@ -119,12 +119,12 @@ class QuickLinkCommandTest {
     fun `an ordinary one says what it opened, and a missing browser is said too`() = runTest {
         every { opener.open(any()) } returns true
         assertEquals(
-            CommandExecutor.Outcome.Reply("Открываю «Фильмы»."),
+            CommandExecutor.Outcome.Reply("«Фильмы» کھول رہی ہوں۔"),
             executor.execute(CommandResult.OpenLink("Фильмы", films.url, false), true)
         )
         every { opener.open(any()) } returns false
         assertEquals(
-            CommandExecutor.Outcome.Reply("Не нашла браузер, чтобы открыть ссылку."),
+            CommandExecutor.Outcome.Reply("لنک کھولنے کے لیے براؤزر نہیں ملا۔"),
             executor.execute(CommandResult.OpenLink("Фильмы", films.url, false), true)
         )
     }

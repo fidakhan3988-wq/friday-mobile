@@ -19,7 +19,7 @@ class BriefComposerTest {
 
     @Test
     fun `nothing waiting says so plainly`() {
-        assertEquals("Ничего нового.", BriefComposer.missedSummary(emptyList(), russian = true))
+        assertEquals("کچھ نیا نہیں ہے۔", BriefComposer.missedSummary(emptyList(), russian = true))
         assertEquals("Nothing new.", BriefComposer.missedSummary(emptyList(), russian = false))
     }
 
@@ -55,11 +55,11 @@ class BriefComposerTest {
 
     @Test
     fun `russian plurals are correct`() {
-        assertTrue(BriefComposer.missedSummary(List(1) { n("A") }, true).contains("уведомление"))
-        assertTrue(BriefComposer.missedSummary(List(3) { n("A") }, true).contains("уведомления"))
-        assertTrue(BriefComposer.missedSummary(List(7) { n("A") }, true).contains("уведомлений"))
+        assertTrue(BriefComposer.missedSummary(List(1) { n("A") }, true).contains("اطلاع"))
+        assertTrue(BriefComposer.missedSummary(List(3) { n("A") }, true).contains("اطلاعات"))
+        assertTrue(BriefComposer.missedSummary(List(7) { n("A") }, true).contains("اطلاعات"))
         // 11-14 are the case naive pluralisation gets wrong.
-        assertTrue(BriefComposer.missedSummary(List(11) { n("A") }, true).contains("уведомлений"))
+        assertTrue(BriefComposer.missedSummary(List(11) { n("A") }, true).contains("اطلاعات"))
     }
 
     @Test
@@ -71,7 +71,7 @@ class BriefComposerTest {
             russian = true,
             localTime = LocalTime.of(8, 0)
         )
-        assertTrue(s.startsWith("Доброе утро."))
+        assertTrue(s.startsWith("صبح بخیر۔"))
         assertTrue("got: $s", s.contains("24°"))
         assertTrue("got: $s", s.contains("встреча с врачом"))
         assertTrue("got: $s", s.contains("15:00"))
@@ -81,7 +81,7 @@ class BriefComposerTest {
     @Test
     fun `an empty day is stated rather than skipped`() {
         val s = BriefComposer.morningBrief(null, emptyList(), 0, russian = true, localTime = LocalTime.of(8, 0))
-        assertTrue("got: $s", s.contains("пусто"))
+        assertTrue("got: $s", s.contains("کچھ نہیں ہے"))
     }
 
     @Test
@@ -118,7 +118,7 @@ class BriefComposerTest {
         val s = BriefComposer.morningBrief(
             null, emptyList(), 0, russian = true, localTime = LocalTime.of(16, 0)
         )
-        assertTrue("got: $s", s.startsWith("Добрый день."))
-        assertFalse("got: $s", s.contains("утро"))
+        assertTrue("got: $s", s.startsWith("دوپہر بخیر۔"))
+        assertFalse("got: $s", s.contains("صبح"))
     }
 }

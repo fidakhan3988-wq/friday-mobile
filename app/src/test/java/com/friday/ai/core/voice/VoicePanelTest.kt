@@ -108,7 +108,7 @@ class VoicePresentationTest {
     @Test
     fun `the unlocked panel says the stage in words, never blank`() {
         val listening = VoicePresentation.open(secret.copy(phase = VoicePhase.LISTENING, answer = null))
-        assertEquals("Слушаю", listening.status)
+        assertEquals("سن رہی ہوں", listening.status)
         assertEquals(PanelView.Tone.CYAN, listening.tone)
         val hearing = VoicePresentation.open(secret.copy(phase = VoicePhase.LISTENING, hearing = true))
         assertEquals("Слышу вас…", hearing.body)

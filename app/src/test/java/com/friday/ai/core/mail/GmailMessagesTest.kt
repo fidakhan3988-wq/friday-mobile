@@ -112,7 +112,7 @@ class MailSpeechTest {
 
     @Test
     fun `no mail is said plainly`() {
-        assertEquals("Новых писем нет.", MailSpeech.unread(0, emptyList(), true))
+        assertEquals("کوئی نئی ای میل نہیں ہے۔", MailSpeech.unread(0, emptyList(), true))
     }
 
     @Test

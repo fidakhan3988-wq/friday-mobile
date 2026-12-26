@@ -119,14 +119,14 @@ class AppOpenerTest {
 
     @Test
     fun `a found app is requested and reported as opening, not opened`() {
-        assertEquals("Открываю Telegram", opener.open("телеграм", null, russian = true))
+        assertEquals("Telegram کھول رہی ہوں", opener.open("телеграм", null, russian = true))
         val started = platform.started.map { (it as AppOpener.Target.App).app.packageName }
         assertEquals(listOf("org.telegram.messenger"), started)
     }
 
     @Test
     fun `browser opens the default browser, whatever it is, and never a namesake`() {
-        assertEquals("Открываю браузер", opener.open("браузер", null, russian = true))
+        assertEquals("браузер کھول رہی ہوں", opener.open("браузер", null, russian = true))
         assertEquals(AppOpener.Target.Role("браузер"), platform.started.single())
 
         platform.roleResolves = false
@@ -146,7 +146,7 @@ class AppOpenerTest {
     @Test
     fun `startActivity failing becomes a specific reply`() {
         platform.failure = SecurityException("blocked")
-        assertEquals("Android не разрешил открыть Telegram", opener.open("telegram", null, russian = true))
+        assertEquals("Android نے Telegram کھولنے کی اجازت نہیں دی", opener.open("telegram", null, russian = true))
         platform.failure = android.content.ActivityNotFoundException("gone")
         assertTrue(opener.open("telegram", null, russian = true).contains("больше нет"))
         assertTrue(platform.started.isEmpty())
@@ -156,7 +156,7 @@ class AppOpenerTest {
     fun `from the background the launch is offered once, not fired blind`() {
         platform.visible = false
         val reply = opener.open("telegram", null, russian = true)
-        assertEquals("Android не даёт открыть Telegram из фона — нажмите уведомление", reply)
+        assertEquals("Android پس منظر سے Telegram کھولنے نہیں دیتا۔ نوٹیفکیشن دبائیں", reply)
         assertTrue(platform.started.isEmpty())
         assertEquals(1, platform.offered.size)
 

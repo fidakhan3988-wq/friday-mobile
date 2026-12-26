@@ -271,11 +271,11 @@ class FridayAgentTest {
     @Test
     fun `a message is reported as it went, never retold by the model`() = runTest {
         // The model once said "отправлено" for a message whose contact was never found.
-        replies(calls("send_message" to """{"contact":"Фердавс","text":"я свободен"}"""), text("Сообщение отправлено."))
+        replies(calls("send_message" to """{"contact":"Фердавс","text":"я свободен"}"""), text("پیام ارسال شد."))
         coEvery { commands.execute(any(), any()) } returns
-            CommandExecutor.Outcome.Reply("Кого именно: Firdavs Yakubov или Firdavs Gettysburg?")
+            CommandExecutor.Outcome.Reply("دقیقاً چه کسی: Firdavs Yakubov یا Firdavs Gettysburg؟")
 
-        assertEquals("Кого именно: Firdavs Yakubov или Firdavs Gettysburg?", ask("Напиши Фердавсу, что я свободен"))
+        assertEquals("دقیقاً چه کسی: Firdavs Yakubov یا Firdavs Gettysburg؟", ask("به فردوس بنویس که من آزادم"))
         assertEquals("the model is not asked to retell it", 1, sent.size)
     }
 
@@ -285,9 +285,9 @@ class FridayAgentTest {
             calls("send_message" to """{"contact":"Фирдавс","text":"я свободен"}"""),
             calls("send_message" to """{"contact":"Фирдавс","text":"буду поздно вечером"}""")
         )
-        coEvery { commands.execute(any(), any()) } returns CommandExecutor.Outcome.Reply("Отправить SMS? Да или нет.")
+        coEvery { commands.execute(any(), any()) } returns CommandExecutor.Outcome.Reply("پیامک ارسال شود؟ بله یا خیر.")
 
-        assertEquals("Отправить SMS? Да или нет.", ask("Напиши Фердавсу, что буду поздно вечером"))
+        assertEquals("پیامک ارسال شود؟ بله یا خیر.", ask("به فردوس بنویس که دیر وقت می‌رسم"))
         coVerify(exactly = 0) { commands.execute(CommandResult.SendMessage("Фирдавс", "я свободен"), any()) }
         coVerify { commands.execute(CommandResult.SendMessage("Фирдавс", "буду поздно вечером"), true) }
         assertTrue(sent[1].last().content.startsWith("Error: \"text\" must be the message the user dictated"))
@@ -295,8 +295,8 @@ class FridayAgentTest {
 
     @Test
     fun `a message tool that could not even be read is still explained by the model`() = runTest {
-        replies(calls("send_message" to "not json"), text("Не поняла, кому написать."))
-        assertEquals("Не поняла, кому написать.", ask("Напиши"))
+        replies(calls("send_message" to "not json"), text("متوجه نشدم به چه کسی بنویسم."))
+        assertEquals("متوجه نشدم به چه کسی بنویسم.", ask("بنویس"))
         assertEquals(2, sent.size)
     }
 
@@ -304,25 +304,25 @@ class FridayAgentTest {
     fun `arithmetic never reaches the phone`() = runTest {
         replies(calls("calculate" to """{"expression":"17*23"}"""), text("391."))
         assertEquals("391.", ask("Сколько будет 17 на 23"))
-        assertEquals("17*23 = 391\n(Tell the user in Russian.)", sent[1].last().content)
+        assertEquals("17*23 = 391\n(Tell the user in Urdu.)", sent[1].last().content)
         coVerify(exactly = 0) { commands.execute(any(), any()) }
     }
 
     @Test
     fun `the model is told which language to retell a result in`() = runTest {
         // English results were copied verbatim into replies to Russian requests.
-        replies(calls("flashlight" to "{}"), text("Включила."), calls("flashlight" to "{}"), text("Done."))
+        replies(calls("flashlight" to "{}"), text("روشن شد."), calls("flashlight" to "{}"), text("Done."))
         coEvery { commands.execute(any(), any()) } returns CommandExecutor.Outcome.Reply("Flashlight on")
-        ask("Включи фонарик")
-        assertTrue(sent[1].last().content.endsWith("(Tell the user in Russian.)"))
+        ask("چراغ قوه را روشن کن")
+        assertTrue(sent[1].last().content.endsWith("(Tell the user in Urdu.)"))
         ask("Turn on the flashlight")
         assertTrue(sent[3].last().content.endsWith("(Tell the user in English.)"))
     }
 
     @Test
     fun `a bad call is explained to the model and nothing is done`() = runTest {
-        replies(calls("set_alarm" to """{"hour":31,"minute":0}"""), text("Такого времени нет."))
-        ask("Будильник на 31 час")
+        replies(calls("set_alarm" to """{"hour":31,"minute":0}"""), text("چنین زمانی وجود ندارد."))
+        ask("زنگ هشدار برای ساعت ۳۱")
         assertTrue(sent[1].last().content.startsWith("Error:"))
         assertTrue(sent[1].last().content.contains("Nothing was done"))
         coVerify(exactly = 0) { commands.execute(any(), any()) }
@@ -333,10 +333,10 @@ class FridayAgentTest {
         val toolsOffered = mutableListOf<Boolean>()
         every { groq.streamChat(any(), any(), any(), any(), any()) } answers {
             toolsOffered += arg<Any?>(4) != null
-            if (toolsOffered.size < 4) calls("flashlight" to "{}") else text("Хватит.")
+            if (toolsOffered.size < 4) calls("flashlight" to "{}") else text("کافی است.")
         }
         coEvery { commands.execute(any(), any()) } returns CommandExecutor.Outcome.Reply("ok")
-        assertEquals("Хватит.", ask("мигай фонариком"))
+        assertEquals("کافی است.", ask("با چراغ قوه چشمک بزن"))
         assertEquals(listOf(true, true, true, false), toolsOffered)
     }
 

@@ -90,7 +90,7 @@ class PlayerResolutionTest {
     @Test
     fun `a search that played says what plays`() {
         assertEquals(
-            "Играет «Believer» в Spotify",
+            "«Believer»  Spotify پر چل رہا ہے",
             PlayerStart.reply(PlayerStart.Outcome.PLAYING, "Spotify", russian = true, query = "Believer")
         )
     }

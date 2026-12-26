@@ -345,7 +345,7 @@ class ModeEngineTest {
             listOf(envelope("set_alarm", """{"hour":8,"minute":0}""")), emptyList()
         )
         val reply = say("добавь в режим отдыха будильник на 8")!!
-        assertTrue(reply, reply.startsWith("отдыха موڈ میں شامل کر دیا: 8:00 پر الارم۔"))
+        assertTrue(reply, reply.startsWith("آرام موڈ میں شامل کر دیا: 8:00 پر الارم۔"))
         assertEquals(4, store.all().single().steps.size)
     }
 
@@ -353,9 +353,9 @@ class ModeEngineTest {
     fun `removing a step by what it sounds like`() = runTest {
         createRest()
         val reply = say("убери яркость из режима отдыха")!!
-        assertTrue(reply, reply.startsWith("отдыха موڈ سے ہٹا دیا: روشنی 5 فیصد۔"))
+        assertTrue(reply, reply.startsWith("آرام موڈ سے ہٹا دیا: روشنی 5 فیصد۔"))
         assertEquals(listOf("ringer", "dnd"), store.all().single().steps.map { (it.args["target"] as kotlinx.serialization.json.JsonPrimitive).content })
-        assertTrue(say("убери кофеварку из режима отдыха")!!.startsWith("отдыха موڈ میں ایسا کچھ نہیں ہے۔"))
+        assertTrue(say("убери кофеварку из режима отдыха")!!.startsWith("آرام موڈ میں ایسا کچھ نہیں ہے۔ اس میں یہ ہے: مکمل خاموش, «ڈسٹرب نہ کریں», روشنی 5 فیصد۔"))
     }
 
     @Test

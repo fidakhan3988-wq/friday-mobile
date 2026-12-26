@@ -134,7 +134,7 @@ class ChannelChooserTest {
     fun `a named messenger that is not installed is said, and the next best is used`() {
         val c = ChannelChooser.choose(Situation(mum(), Channel.TELEGRAM, "US", setOf(Channel.WHATSAPP)))!!
         assertEquals(Channel.WHATSAPP, c.channel)
-        assertTrue(ChannelChooser.explain(c, true).contains("Telegram не установлен"))
+        assertTrue(ChannelChooser.explain(c, true).contains("ٹیلیگرام انسٹال نہیں ہے"))
     }
 
     @Test
@@ -147,7 +147,7 @@ class ChannelChooserTest {
     fun `abroad with no messenger, the sms is international and said so`() {
         val c = ChannelChooser.choose(Situation(mum(), null, "US", emptySet()))!!
         assertEquals(Channel.SMS, c.channel)
-        assertTrue(ChannelChooser.explain(c, true).contains("международное SMS"))
+        assertTrue(ChannelChooser.explain(c, true).contains("بین الاقوامی ایس ایم ایس"))
     }
 
     @Test

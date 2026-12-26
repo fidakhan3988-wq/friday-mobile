@@ -423,15 +423,15 @@ class DeviceRoutingTest {
             now
         ) as AgentTools.Call.Command).command
         val pairs = listOf(
-            listOf("сделай громче", "volume up") to "up",
-            listOf("сделай тише", "turn the volume down") to "down",
-            listOf("выключи звук", "mute") to "off",
-            listOf("включи звук", "unmute") to "on"
+            listOf("آواز بلند کرو", "volume up") to "up",
+            listOf("آواز کم کرو", "turn the volume down") to "down",
+            listOf("آواز بند کرو", "mute") to "off",
+            listOf("آواز کھولیں", "unmute") to "on"
         )
         pairs.forEach { (phrases, toolAction) ->
             phrases.forEach { assertEquals(it, tool(toolAction), router.route(it)) }
         }
-        assertEquals(CommandResult.DeviceControl(DeviceAction.VOLUME_SET, 50), router.route("громкость на 50"))
+        assertEquals(CommandResult.DeviceControl(DeviceAction.VOLUME_SET, 50), router.route("آواز 50 پر کریں"))
         assertEquals(CommandResult.DeviceControl(DeviceAction.VOLUME_SET, 50), router.route("set volume to 50"))
     }
 
@@ -441,17 +441,17 @@ class DeviceRoutingTest {
             CommandResult.DeviceControl(DeviceAction.BRIGHTNESS_SET, 30),
             router.route("яркость на 30")
         )
-        assertEquals(DeviceAction.BRIGHTNESS_UP, action("сделай ярче"))
-        assertEquals(DeviceAction.BRIGHTNESS_DOWN, action("убавь яркость"))
-        assertEquals(DeviceAction.BRIGHTNESS_AUTO, action("включи автояркость"))
-        assertEquals(CommandResult.DeviceControl(DeviceAction.BRIGHTNESS_SET, 100), router.route("яркость на максимум"))
+        assertEquals(DeviceAction.BRIGHTNESS_UP, action("برائٹنس بڑھائیں"))
+        assertEquals(DeviceAction.BRIGHTNESS_DOWN, action("برائٹنس کم کریں"))
+        assertEquals(DeviceAction.BRIGHTNESS_AUTO, action("آٹو برائٹنس آن کریں"))
+        assertEquals(CommandResult.DeviceControl(DeviceAction.BRIGHTNESS_SET, 100), router.route("برائٹنس زیادہ سے زیادہ کریں"))
     }
 
     @Test
     fun `radios on, off, or just their settings`() {
-        assertEquals(DeviceAction.WIFI_OFF, action("выключи вайфай"))
-        assertEquals(DeviceAction.WIFI_ON, action("включи wi-fi"))
-        assertEquals(DeviceAction.BLUETOOTH_OFF, action("отключи блютуз"))
+        assertEquals(DeviceAction.WIFI_OFF, action("وائی فائی بند کریں"))
+        assertEquals(DeviceAction.WIFI_ON, action("وائی فائی آن کریں"))
+        assertEquals(DeviceAction.BLUETOOTH_OFF, action("بلوٹوتھ بند کریں"))
         assertEquals(DeviceAction.OPEN_BLUETOOTH_PANEL, action("bluetooth"))
     }
 }

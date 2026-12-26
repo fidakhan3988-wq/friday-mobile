@@ -102,7 +102,7 @@ class QuickWinsTest {
     fun `the persona speaks of herself in the feminine and follows the user's language`() {
         val prompt = SystemPromptBuilder().build(AssistantMode.DEFAULT)
         assertTrue(prompt.contains("feminine"))
-        assertTrue(prompt.contains("сэр"))
+        assertTrue(prompt.contains("جناب"))
         assertTrue(prompt.contains("latest message"))
         assertTrue(prompt.contains("Never invent"))
     }
@@ -116,10 +116,10 @@ class QuickWinsTest {
 
     @Test
     fun `the cache key changes with the voice and is a safe file name`() {
-        val a = EdgeTtsProtocol.cacheKey("ru-RU-SvetlanaNeural", "Да, сэр?")
-        val b = EdgeTtsProtocol.cacheKey("ru-RU-DmitryNeural", "Да, сэр?")
+        val a = EdgeTtsProtocol.cacheKey("ur-PK-UzmaNeural", "جی جناب؟")
+        val b = EdgeTtsProtocol.cacheKey("ur-PK-AsadNeural", "جی جناب؟")
         assertNotEquals("a new voice must not replay the old one's audio", a, b)
-        assertEquals(a, EdgeTtsProtocol.cacheKey("ru-RU-SvetlanaNeural", "Да, сэр?"))
+        assertEquals(a, EdgeTtsProtocol.cacheKey("ur-PK-UzmaNeural", "جی جناب؟"))
         assertTrue(a, a.matches(Regex("[0-9a-f]{40}\\.mp3")))
     }
 

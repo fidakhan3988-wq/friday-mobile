@@ -14,16 +14,16 @@ class PlayerStartTest {
     fun `naming a closed player asks it to play, not just to open`() {
         // The phrase from the report: it must reach the playback path with the player named,
         // where a closed player is now started *and* told to play.
-        val r = CommandRouter().route("Включи музыку в Spotify")
+        val r = CommandRouter().route("Spotify پر موسیقی چلائیں")
         assertEquals(MediaAction.PLAY, (r as CommandResult.MediaControl).action)
         assertTrue(MusicApps.match(r.appHint!!)?.label == "Spotify")
     }
 
     @Test
     fun `only music actually playing is reported as playing`() {
-        assertEquals("Играет в Spotify", PlayerStart.reply(Outcome.PLAYING, "Spotify", russian = true))
+        assertEquals("Spotify پر چل رہا ہے", PlayerStart.reply(Outcome.PLAYING, "Spotify", russian = true))
         listOf(Outcome.OPENED_NOT_PLAYING, Outcome.OPENED_UNVERIFIED, Outcome.NOT_INSTALLED).forEach {
-            assertFalse(it.name, PlayerStart.reply(it, "Spotify", russian = true).startsWith("Играет"))
+            assertFalse(it.name, PlayerStart.reply(it, "Spotify", russian = true).startsWith("Spotify پر چل رہا ہے"))
         }
     }
 

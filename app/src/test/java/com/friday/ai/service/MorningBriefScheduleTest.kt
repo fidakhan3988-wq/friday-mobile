@@ -109,7 +109,7 @@ class MorningBriefScheduleTest {
 
     @Test
     fun `the greeting follows the clock`() {
-        assertEquals("Доброе утро.", BriefTiming.greeting(LocalTime.of(8, 0), true))
+        assertEquals("صبح بخیر۔", BriefTiming.greeting(LocalTime.of(8, 0), true))
         assertEquals("Добрый день.", BriefTiming.greeting(LocalTime.of(16, 0), true))
         assertEquals("Добрый вечер.", BriefTiming.greeting(LocalTime.of(20, 0), true))
         assertEquals("Доброй ночи.", BriefTiming.greeting(LocalTime.of(2, 0), true))
@@ -118,8 +118,8 @@ class MorningBriefScheduleTest {
 
     @Test
     fun `boundaries fall on the hour`() {
-        assertEquals("Доброе утро.", BriefTiming.greeting(LocalTime.of(5, 0), true))
-        assertEquals("Доброе утро.", BriefTiming.greeting(LocalTime.of(11, 59), true))
+        assertEquals("صبح بخیر۔", BriefTiming.greeting(LocalTime.of(5, 0), true))
+        assertEquals("صبح بخیر۔", BriefTiming.greeting(LocalTime.of(11, 59), true))
         assertEquals("Добрый день.", BriefTiming.greeting(LocalTime.of(12, 0), true))
         assertEquals("Добрый вечер.", BriefTiming.greeting(LocalTime.of(18, 0), true))
     }

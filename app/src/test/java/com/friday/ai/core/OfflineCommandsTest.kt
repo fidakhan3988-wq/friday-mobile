@@ -17,7 +17,7 @@ class OfflineCommandsTest {
         OfflineCommands.GRAMMAR.forEach { phrase ->
             assertTrue(
                 "'$phrase' is not usable in the offline grammar",
-                phrase.all { it in 'а'..'я' || it == 'ё' || it == ' ' }
+                phrase.all { it in '\u0600'..'\u06FF' || it == ' ' }
             )
         }
     }
@@ -59,7 +59,7 @@ class OfflineCommandsTest {
     @Test
     fun `refusal states the reason plainly`() {
         val ru = OfflineCommands.offlineRefusal(russian = true)
-        assertTrue("got: $ru", ru.contains("сет"))
+        assertTrue("got: $ru", ru.contains("نیٹ"))
         val en = OfflineCommands.offlineRefusal(russian = false)
         assertTrue("got: $en", en.contains("connection"))
     }
@@ -67,7 +67,7 @@ class OfflineCommandsTest {
     @Test
     fun `grammar covers the actions worth having without a network`() {
         val joined = OfflineCommands.GRAMMAR.joinToString(" ")
-        listOf("фонарик", "громче", "тише", "камер", "не беспокоить").forEach {
+        listOf("ٹارچ", "آواز بڑھاؤ", "آواز کم کرو", "کیمرہ", "ڈسٹرب نہ کریں").forEach {
             assertTrue("offline grammar is missing '$it'", joined.contains(it))
         }
     }

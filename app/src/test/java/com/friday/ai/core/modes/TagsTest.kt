@@ -91,7 +91,7 @@ class ModeTagEngineTest {
     private val knobs = TagKnobs()
     private val nfc = FakeNfc()
     private val store = ModeStore(TagModes())
-    private val runner: suspend (CommandResult) -> String = { "Готово" }
+    private val runner: suspend (CommandResult) -> String = { "تیار" }
 
     private val engine = ModeEngine(
         store,
@@ -110,16 +110,16 @@ class ModeTagEngineTest {
     @Test
     fun `linking a mode to a tag opens the writer`() = runTest {
         say("создай режим отдыха: не беспокоить")
-        assertTrue(say("привяжи режим отдыха к метке")!!.startsWith("Поднесите NFC-метку"))
-        assertEquals(listOf("отдыха"), nfc.writing)
-        assertTrue(say("сделай метку для режима отдыха")!!.startsWith("Поднесите"))
+        assertTrue(say("آرام کے موڈ کو ٹیگ سے لنک کریں")!!.startsWith("NFC ٹیگ کو قریب لائیں"))
+        assertEquals(listOf("آرام"), nfc.writing)
+        assertTrue(say("آرام کے موڈ کے لیے ٹیگ بنائیں")!!.startsWith("قریب لائیں"))
     }
 
     @Test
     fun `without nfc, it says so`() = runTest {
         nfc.on = false
         say("создай режим отдыха: не беспокоить")
-        assertTrue(say("привяжи режим отдыха к метке")!!.startsWith("NFC выключен"))
+        assertTrue(say("آرام کے موڈ کو ٹیگ سے لنک کریں")!!.startsWith("NFC بند ہے"))
         assertTrue(nfc.writing.isEmpty())
     }
 
@@ -127,14 +127,14 @@ class ModeTagEngineTest {
     fun `touching the tag toggles the mode`() = runTest {
         say("создай режим отдыха: не беспокоить")
         val id = store.all().single().id
-        assertTrue(engine.toggle(id, true, runner).startsWith("Режим отдыха."))
+        assertTrue(engine.toggle(id, true, runner).startsWith("آرام کا موڈ۔"))
         assertTrue(knobs.on)
-        assertTrue(engine.toggle(id, true, runner).startsWith("Режим отдыха выключен."))
+        assertTrue(engine.toggle(id, true, runner).startsWith("آرام کا موڈ بند ہے۔"))
         assertFalse(knobs.on)
     }
 
     @Test
     fun `a tag for a deleted mode says so`() = runTest {
-        assertEquals("Эта метка была для режима, которого больше нет.", engine.toggle("gone", true, runner))
+        assertEquals("یہ ٹیگ اس موڈ کا تھا جو اب نہیں ہے۔", engine.toggle("gone", true, runner))
     }
 }

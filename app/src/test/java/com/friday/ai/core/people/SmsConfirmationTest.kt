@@ -25,7 +25,7 @@ class SmsConfirmationTest {
     @Test
     fun `the message is read back and goes only after a yes`() = runTest {
         assertEquals(
-            "Отправить SMS для «Firdavs Gettysburg»: «я свободен»? Да или нет.",
+            "«Firdavs Gettysburg» کو SMS بھیجوں: «я свободен»؟ ہاں یا نہیں۔",
             sms.ask("Firdavs Gettysburg", "+998901234567", "я свободен", russian = true)
         )
         assertTrue("nothing goes before the answer", line.sent.isEmpty())
@@ -38,7 +38,7 @@ class SmsConfirmationTest {
     @Test
     fun `a no cancels, and anything else drops the draft`() = runTest {
         sms.ask("Мама", "+7900", "буду в восемь", russian = true)
-        assertEquals("Не отправляю.", sms.answer("нет", russian = true))
+        assertEquals("نہیں بھیج رہی۔", sms.answer("нет", russian = true))
         sms.ask("Мама", "+7900", "буду в восемь", russian = true)
         assertNull("a new request is not an answer", sms.answer("какая завтра погода", russian = true))
         assertNull("and a yes after it sends nothing", sms.answer("да", russian = true))
@@ -57,7 +57,7 @@ class SmsConfirmationTest {
     fun `sent is said only when android reports it sent`() = runTest {
         line.result = SmsLine.Result.Failed("нет сети")
         sms.ask("Мама", "+7900", "x", russian = true)
-        assertEquals("SMS не ушло: нет сети.", sms.answer("да", russian = true))
+        assertEquals("SMS نہیں گیا: нет сети۔", sms.answer("да", russian = true))
 
         line.result = SmsLine.Result.Unconfirmed
         sms.ask("Мама", "+7900", "x", russian = true)

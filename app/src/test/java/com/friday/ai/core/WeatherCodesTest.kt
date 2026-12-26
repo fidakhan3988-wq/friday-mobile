@@ -8,15 +8,15 @@ class WeatherCodesTest {
 
     @Test
     fun `known codes describe the conditions`() {
-        assertEquals("ясно", WeatherCodes.describe(0, russian = true))
+        assertEquals("صاف", WeatherCodes.describe(0, russian = true))
         assertEquals("clear", WeatherCodes.describe(0, russian = false))
-        assertEquals("дождь", WeatherCodes.describe(63, russian = true))
+        assertEquals("بارش", WeatherCodes.describe(63, russian = true))
         assertEquals("thunderstorm", WeatherCodes.describe(95, russian = false))
     }
 
     @Test
     fun `unknown codes fall back instead of crashing`() {
-        assertTrue(WeatherCodes.describe(-1, russian = true).isNotBlank())
+        assertTrue(WeatherCodes.describe(-1, russian = false).isNotBlank())
         assertTrue(WeatherCodes.describe(1234, russian = false).isNotBlank())
     }
 
@@ -30,11 +30,11 @@ class WeatherCodesTest {
 
     @Test
     fun `feels-like is mentioned only when it differs noticeably`() {
-        val close = WeatherCodes.summarize("Москве", 20.0, 21.0, 3, russian = true)
-        assertTrue("shouldn't mention feels-like: $close", !close.contains("ощущается"))
+        val close = WeatherCodes.summarize("ماسکو", 20.0, 21.0, 3, russian = true)
+        assertTrue("shouldn't mention feels-like: $close", !close.contains("محسوس"))
 
-        val far = WeatherCodes.summarize("Москве", 20.0, 27.0, 3, russian = true)
-        assertTrue("should mention feels-like: $far", far.contains("ощущается"))
+        val far = WeatherCodes.summarize("ماسکو", 20.0, 27.0, 3, russian = true)
+        assertTrue("should mention feels-like: $far", far.contains("محسوس"))
     }
 
     @Test

@@ -98,7 +98,7 @@ class PlannerActionsTest {
         val reply = planner.run(CommandResult.CreateErrand("молоко"), russian = true)
         coVerify { errands.insert(match { it.what == "молоко" }) }
         assertEquals(1, watched)
-        assertEquals("Напомню, когда будете рядом", reply)
+        assertEquals("جب آپ قریب ہوں گے تو یاد دلا دوں گی", reply)
     }
 
     @Test
@@ -131,7 +131,7 @@ class InfoActionsTest {
         coEvery { weather.summary(any(), any(), any()) } returns null
         val reply = info.run(CommandResult.Weather("Ташкенте"), russian = false)
         coVerify { weather.summary("Ташкенте", 0, true) }
-        assertTrue(reply, reply.startsWith("Не смогла получить погоду"))
+        assertTrue(reply, reply.startsWith("کے موسم کی معلومات نہیں مل سکیں"))
     }
 
     @Test

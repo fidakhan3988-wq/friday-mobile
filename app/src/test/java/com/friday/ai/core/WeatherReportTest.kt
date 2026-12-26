@@ -54,8 +54,8 @@ class WeatherReportTest {
     fun `now - temperature, feel, wind, the rain to come and the next hours`() {
         val said = WeatherReport.spoken(forecast(today.atTime(11, 20), todayRain = setOf(14, 15, 16)), 0, true)
         assertEquals(
-            "Сейчас в Геттисберг +14°, ощущается как +12°, пасмурно, ветер 4 м/с. " +
-                "Дождь с 14:00 до 17:00, около 3 мм, вероятность 80%. В ближайшие часы от +16° до +18°.",
+            "Геттисберг میں ابھی +14° ہے، محسوس +12° جیسا ہوتا ہے، ابر آلود، ہوا 14 کلومیٹر فی گھنٹہ ہے۔ " +
+                "بارش 14:00 سے 17:00 تک, تقریباً 3 мм, امکان 80 فیصد. آنے والے چند گھنٹوں میں +16° سے +18° تک۔",
             said
         )
     }
@@ -64,8 +64,7 @@ class WeatherReportTest {
     fun `tomorrow - range, sky, when it rains, how much, wind`() {
         val said = WeatherReport.spoken(forecast(today.atTime(20, 10), tomorrowRain = setOf(14, 15, 16, 17)), 1, true)
         assertEquals(
-            "Завтра в Геттисберг от +9° до +23°, пасмурно. Дождь с 14:00 до 18:00, около 4 мм, вероятность 80%. " +
-                "Ветер до 6 м/с.",
+            "کل کو Геттисберг میں ابر آلود ہوگا، درجہ حرارت +9° سے +23° تک۔ بارش 14:00 سے 18:00 تک, تقریباً 4 мм, امکان 80 فیصد. ہوا 22 کلومیٹر فی گھنٹہ تک چلے گی۔",
             said
         )
     }

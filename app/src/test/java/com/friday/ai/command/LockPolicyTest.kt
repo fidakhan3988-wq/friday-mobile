@@ -104,7 +104,7 @@ class LockedExecutorTest {
             coEvery { phone.run(any(), any()) } returns "ok"
             val sent = executor.execute(message, russian = true) as CommandExecutor.Outcome.Reply
             assertEquals(1, unlockAsked)
-            assertEquals("Телефон не разблокирован — ничего не сделала.", sent.text)
+            assertEquals("فون نہیں کھلا تھا، اس لیے کچھ نہیں کیا۔", sent.text)
             coVerify(exactly = 0) { phone.run(message, any()) }
 
             assertEquals(CommandExecutor.Outcome.Reply("ok"), executor.execute(CommandResult.ToggleFlashlight, true))
@@ -114,8 +114,8 @@ class LockedExecutorTest {
     @Test
     fun `after the owner unlocks, the command runs at once`() = runTest(dispatcher) {
         unlockAnswer = Unlocker.Result.UNLOCKED
-        coEvery { phone.run(any(), any()) } returns "Отправить SMS? Да или нет."
-        assertEquals(CommandExecutor.Outcome.Reply("Отправить SMS? Да или нет."), executor.execute(message, true))
+        coEvery { phone.run(any(), any()) } returns "ایس ایم ایس بھیجوں؟ ہاں یا نہیں۔"
+        assertEquals(CommandExecutor.Outcome.Reply("ایس ایم ایس بھیجوں؟ ہاں یا نہیں۔"), executor.execute(message, true))
         coVerify { phone.run(message, true) }
     }
 
@@ -123,33 +123,33 @@ class LockedExecutorTest {
     fun `without full-screen notifications it says how to allow the unlock screen`() = runTest(dispatcher) {
         unlockAnswer = Unlocker.Result.CANNOT_ASK
         val r = executor.execute(message, true) as CommandExecutor.Outcome.Reply
-        assertTrue(r.text, r.text.contains("полноэкранные уведомления"))
+        assertTrue(r.text, r.text.contains("فل سکرین نوٹیفکیشنز"))
     }
 
     @Test
     fun `safe only never asks to unlock`() = runTest(dispatcher) {
         level = LockPolicy.Level.SAFE_ONLY
         val r = executor.execute(message, true) as CommandExecutor.Outcome.Reply
-        assertTrue(r.text, r.text.startsWith("На заблокированном телефоне"))
+        assertTrue(r.text, r.text.startsWith("بند فون پر"))
         assertEquals(0, unlockAsked)
     }
 
     @Test
     fun `in a sequence only the personal step waits`() = runTest(dispatcher) {
-        coEvery { phone.run(any(), any()) } returns "Фонарик включён"
+        coEvery { phone.run(any(), any()) } returns "ٹارچ آن کر دی گئی ہے۔"
         val r = executor.execute(
             CommandResult.Sequence(listOf(CommandResult.ToggleFlashlight, CommandResult.PhoneCall("мама"))), true
         ) as CommandExecutor.Outcome.Reply
-        assertTrue(r.text, r.text.startsWith("Фонарик включён."))
-        assertTrue(r.text.contains("не разблокирован"))
+        assertTrue(r.text, r.text.startsWith("ٹارچ آن کر دی گئی ہے۔"))
+        assertTrue(r.text.contains("فون نہیں کھلا تھا"))
     }
 
     @Test
     fun `unlocked, it just runs`() = runTest(dispatcher) {
         locked = false
-        coEvery { phone.run(any(), any()) } returns "Пишу маме"
+        coEvery { phone.run(any(), any()) } returns "امی کو لکھ رہی ہوں۔"
         assertEquals(
-            CommandExecutor.Outcome.Reply("Пишу маме"),
+            CommandExecutor.Outcome.Reply("امی کو لکھ رہی ہوں۔"),
             executor.execute(CommandResult.SendMessage("мама", "еду", null), true)
         )
     }

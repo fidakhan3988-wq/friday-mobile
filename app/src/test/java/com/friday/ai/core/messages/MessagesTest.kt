@@ -68,7 +68,7 @@ class ConversationsTest {
     fun `who wrote is listed newest first, and the owner is asked whose first`() {
         val firdavs = chat("Фирдавс", 300, "Привет")
         assertEquals(
-            "Сообщения от: Фирдавс, Иван Петров и Мамуля. Чьё прочитать первым?",
+            "پیغام ان کے ہیں: Фирдавс, Иван Петров اور Мамуля۔ پہلے کس کا پڑھوں؟",
             Unread.whoWrote(listOf(mum, firdavs, ivan), true)
         )
         assertEquals("ابھی یہ نہیں پڑھے: Мамуля۔", Unread.stillUnread(listOf(mum), true))
@@ -90,7 +90,7 @@ class ConversationsTest {
         assertTrue(Unread.isLong(milana))
         assertTrue(!Unread.isLong(ivan))
         assertEquals(
-            "Милана в WhatsApp. Коротко: просит перезвонить.",
+            "Милана WhatsApp میں۔ مختصر یہ ہے: просит перезвонить۔",
             Unread.tell(milana, "Просит перезвонить.".lowercase(), true)
         )
         assertEquals("Иван Петров WhatsApp میں: «Ок».", Unread.tell(ivan, null, true))

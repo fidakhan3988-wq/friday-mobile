@@ -7,10 +7,10 @@ import org.junit.Test
 class AcknowledgementsTest {
 
     @Test
-    fun `russian is the default and the requested phrasing is in the pool`() {
+    fun `urdu is the default and the requested phrasing is in the pool`() {
         val seen = (1..40).map { Acknowledgements().next(null) }.toSet()
-        assertTrue(seen.any { it.contains("К вашим услугам") })
-        assertTrue("everything must be Russian: $seen", seen.all { it.first() in 'А'..'я' })
+        assertTrue(seen.any { it.contains("میں کیا مدد کروں؟") })
+        assertTrue("everything must be Urdu: $seen", seen.all { it.first() in '\u0600'..'\u06FF' })
     }
 
     @Test
