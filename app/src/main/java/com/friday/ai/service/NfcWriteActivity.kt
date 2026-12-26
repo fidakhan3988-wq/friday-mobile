@@ -121,12 +121,12 @@ class NfcWriteActivity : ComponentActivity() {
             val error = withContext(Dispatchers.IO) { runCatching { put(tag, message) }.exceptionOrNull() }
             if (error == null) {
                 state.value = State.DONE
-                status.value = "Готово. Касание этой метки включает и выключает режим $modeName."
+                status.value = "تیار۔ اس ٹیگ کو چھونے سے $modeName موڈ آن یا آف ہو جائے گا۔"
                 delay(CLOSE_AFTER_MS)
                 finish()
             } else {
                 Log.w(TAG, "Write failed: ${error.message}")
-                fail("Не получилось записать: ${error.message ?: "метка не поддерживается"}. Попробуйте ещё раз.")
+                fail("لکھنے میں ناکامی: ${error.message ?: "ٹیگ سپورٹڈ نہیں ہے"}۔ دوبارہ کوشش کریں۔")
             }
         }
     }

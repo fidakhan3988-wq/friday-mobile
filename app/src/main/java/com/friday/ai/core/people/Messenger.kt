@@ -102,7 +102,7 @@ class PeopleDirectory(
             result.candidates.joinToString(if (russian) " یا " else " or ") { it.name }
                 .let { if (russian) "کس کو: $it؟" else "Which one: $it?" }
         !hasPermission -> if (russian) "رابطوں تک رسائی چاہیے" else "I need access to your contacts"
-        russian -> "Не нашла «$target» в контактах"
+        russian -> "رابطوں میں «$target» نہیں ملا"
         else -> "No contact called \"$target\""
     }
 }
@@ -228,11 +228,11 @@ class Messenger(
         val why = ChannelChooser.explain(choice, russian).let { if (it.isBlank()) "" else " ($it)" }
         val via = choice.channel.label
         return when {
-            text == null && russian -> "Открыла $via с «${person.name}»$why."
+            text == null && russian -> "«${person.name}» کے ساتھ $via کھولی$why."
             text == null -> "Opened $via with ${person.name}$why."
-            !pasted && russian -> "Открыла чат с «${person.name}» в $via$why. Текст скопирован — вставьте и отправьте."
+            !pasted && russian -> "«${person.name}» کے ساتھ $via میں چیٹ کھولی$why۔ متن کاپی ہو گیا ہے — پیسٹ کریں اور بھیجیں۔"
             !pasted -> "Opened the ${person.name} chat in $via$why. The text is copied — paste and send."
-            russian -> "Сообщение для «${person.name}» готово в $via$why — нажмите «Отправить»."
+            russian -> "«${person.name}» کے لیے $via میں پیغام تیار ہے$why — «بھیجیں» دبائیں۔"
             else -> "The message to ${person.name} is ready in $via$why — tap Send."
         }
     }

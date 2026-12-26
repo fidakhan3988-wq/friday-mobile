@@ -12,7 +12,7 @@ import com.friday.ai.domain.model.MediaAction
 class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.LocalDateTime::now) {
 
     private companion object {
-        /** "Громкость на минимум": quiet, but not the silence of mute. */
+        /** "آواز کم سے کم": quiet, but not the silence of mute. */
         const val MIN_VOLUME = 10
     }
 
@@ -170,12 +170,12 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
     )
 
     private val volumeSetPattern =
-        Regex("(?:громкость|звук|volume)\\s*(?:на|to)?\\s*(\\d{1,3})\\s*(?:%|процент\\p{L}*)?", RegexOption.IGNORE_CASE)
+        Regex("(?:آواز|volume)\\s*(?:پر|to)?\\s*(\\d{1,3})\\s*(?:%|فیصد)?", RegexOption.IGNORE_CASE)
 
     private val volumeMaxPattern =
-        Regex("(?:громкость|звук|volume)\\s+(?:на\\s+|to\\s+)?(?:максимум|максимальн\\p{L}*|max(?:imum)?|полную)", RegexOption.IGNORE_CASE)
+        Regex("(?:آواز|volume)\\s+(?:پر\\s+|to\\s+)?(?:زیادہ سے زیادہ|max(?:imum)?)", RegexOption.IGNORE_CASE)
     private val volumeMinPattern =
-        Regex("(?:громкость|звук|volume)\\s+(?:на\\s+|to\\s+)?(?:минимум|минимальн\\p{L}*|min(?:imum)?)", RegexOption.IGNORE_CASE)
+        Regex("(?:آواز|volume)\\s+(?:پر\\s+|to\\s+)?(?:کم سے کم|min(?:imum)?)", RegexOption.IGNORE_CASE)
 
     private val findNearbyPatterns = listOf(
         Regex("(?:найди|найти|где|поищи)\\s+(?:ближайш\\p{L}+)\\s+(.+)$", RegexOption.IGNORE_CASE),
@@ -443,7 +443,7 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
             }
         }
 
-        val mentionsVolume = lower.contains("громкост") || lower.contains("volume") ||
+        val mentionsVolume = lower.contains("آواز") || lower.contains("volume") ||
             lower.contains("звук")
 
         return when {

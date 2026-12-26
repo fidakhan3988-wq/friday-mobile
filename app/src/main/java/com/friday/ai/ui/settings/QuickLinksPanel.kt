@@ -122,7 +122,7 @@ private fun LinkDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { problem = onSave(name, phrases, address, silent) }) { Text("Сохранить") }
+            TextButton(onClick = { problem = onSave(name, phrases, address, silent) }) { Text("محفوظ کریں") }
         },
         dismissButton = {
             Row {

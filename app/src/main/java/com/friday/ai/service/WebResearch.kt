@@ -67,7 +67,7 @@ class WebResearch(
             when {
                 e.rateLimited && russian -> "Поиск сейчас упёрся в минутный лимит Groq — спросите через минуту."
                 e.rateLimited -> "Search hit Groq's per-minute limit — ask again in a minute."
-                russian -> "Не получилось поискать в интернете: ${e.message}"
+                russian -> "انٹرنیٹ پر تلاش کرنے میں ناکامی: ${e.message}"
                 else -> "Couldn't search the web: ${e.message}"
             }
         }

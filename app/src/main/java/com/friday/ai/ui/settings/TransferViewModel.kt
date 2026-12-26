@@ -72,7 +72,7 @@ class TransferViewModel(
                 FridayWakeWordService.stop(appContext)
                 FridayWakeWordService.start(appContext)
             }
-            State.Done("Готово: настройки перенесены.")
+            State.Done("تیار: سیٹنگز منتقل ہو گئیں۔")
         }
     }
 
@@ -99,7 +99,7 @@ class TransferViewModel(
         is SettingsArchive.Failure.NotAnArchive -> "Это не файл настроек Пятницы"
         is SettingsArchive.Failure.WrongPassphraseOrDamaged -> "Неверный пароль, или файл повреждён"
         is SettingsArchive.Failure.NewerFormat ->
-            "Файл сделан более новой версией Пятницы — сначала обновите приложение"
+            "فائل فرائیڈے کے نئے ورژن میں بنی ہے — پہلے ایپ اپ ڈیٹ کریں"
     }
 
     private companion object {

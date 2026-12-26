@@ -277,7 +277,7 @@ internal fun ChatLayout(
 
 private fun status(state: ChatUiState): HudStatus = when {
     state.isVoiceListening -> HudStatus("سن رہی ہوں", ArcCyan, live = true)
-    state.isLoading -> HudStatus("Обрабатываю", ArcAmber, live = true)
+    state.isLoading -> HudStatus("پروسیسنگ", ArcAmber, live = true)
     state.currentMode != AssistantMode.DEFAULT -> HudStatus("На связи · ${state.currentMode.label}")
     else -> HudStatus("На связи")
 }

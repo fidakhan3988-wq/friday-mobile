@@ -55,7 +55,7 @@ class AppOpener(private val platform: Platform) {
         return when (val match = AppMatcher.match(name, platform.launchable(), hint)) {
             is AppMatch.Found -> launch(Target.App(match.app), say)
             is AppMatch.Ambiguous -> say(
-                "Под «$name» подходят: ${match.labels.joinToString(", ")}. Скажите полное название",
+                "«$name» کے لیے کوئی ایپ نہیں ملی۔ براہ کرم پورا نام بتائیں",
                 "\"$name\" could be ${match.labels.joinToString(", ")}. Say the full name"
             )
             AppMatch.NotFound -> say("«$name» ایپ نہیں ملی", "App \"$name\" not found on this device")

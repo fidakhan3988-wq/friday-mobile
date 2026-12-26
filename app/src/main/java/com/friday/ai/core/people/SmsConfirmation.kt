@@ -20,12 +20,12 @@ interface SmsLine {
 }
 
 /**
- * "Отправить SMS для Фердавса: «я свободен»?" — and only a yes sends it.
+ * "«Firdavs Gettysburg» کو SMS بھیجوں: «я свободен»؟ ہاں یا نہیں۔" — اور صرف ہاں بھیجتا ہے۔
  *
  * A spoken message goes out in the owner's name; a misheard name or word is
  * cheap to fix before and impossible after. So the text and the person are
  * read back, a yes sends, a no cancels, and anything else drops the draft —
- * a "да" said later in another context can never send it. The reply says
+ * بعد میں کسی اور سیاق و سباق میں کہا گیا "ہاں" اسے کبھی نہیں بھیج سکتا۔ جواب کہتا ہے
  * "отправлено" only when Android reports the message sent.
  */
 class SmsConfirmation(

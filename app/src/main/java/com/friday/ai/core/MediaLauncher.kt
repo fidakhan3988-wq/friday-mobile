@@ -55,14 +55,14 @@ class MediaLauncher(private val context: Context) {
         launch(intent)
         when (mode) {
             // Deliberately not "готово": the shutter is still the user's to press.
-            CameraMode.PHOTO -> "Камера готова — нажмите спуск"
-            CameraMode.SELFIE -> "Фронтальная камера готова"
-            CameraMode.VIDEO -> "Камера в режиме видео — нажмите запись"
-            CameraMode.JUST_OPEN -> "Открываю камеру"
+            CameraMode.PHOTO -> "کیمرہ تیار ہے — شٹر دبائیں"
+            CameraMode.SELFIE -> "فرنٹ کیمرہ تیار ہے"
+            CameraMode.VIDEO -> "کیمرہ ویڈیو موڈ میں ہے — ریکارڈنگ دبائیں"
+            CameraMode.JUST_OPEN -> "کیمرہ کھول رہی ہوں"
         }
     } catch (e: Exception) {
         Log.e(TAG, "Camera launch failed: ${e.message}")
-        "Не смог открыть камеру"
+        "کیمرہ نہیں کھول سکی"
     }
 
     fun recordAudio(): String = try {

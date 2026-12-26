@@ -45,7 +45,7 @@ object BriefComposer {
 
         return buildString {
             if (russian) {
-                append("$total ${pluralRu(total, "уведомление", "уведомления", "уведомлений")}: $named")
+                append("$total ${pluralRu(total, "نوٹیفکیشن", "نوٹیفکیشنز", "نوٹیفکیشنز")}: $named")
             } else {
                 append("$total notification${if (total == 1) "" else "s"}: $named")
             }
@@ -101,7 +101,7 @@ object BriefComposer {
 
         if (missedCount > 0) {
             parts += if (russian) {
-                "$missedCount ${pluralRu(missedCount, "непрочитанное", "непрочитанных", "непрочитанных")}."
+                "$missedCount ${if (missedCount == 1) "اطلاع" else "اطلاعات"}۔"
             } else {
                 "$missedCount unread."
             }

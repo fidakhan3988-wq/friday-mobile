@@ -171,9 +171,9 @@ class MessageAssistant(
         if (sent) inbox.markRead(chat.key, clock())
         return when {
             sent && !echo -> if (russian) "بھیج دیا۔" else "Sent."
-            sent && russian -> "Отправила «${chat.title}»: «$text»."
+            sent && russian -> "«${chat.title}» کو SMS بھیج دیا۔"
             sent -> "Sent to ${chat.title}: \"$text\"."
-            russian -> "Уведомление уже закрыто — ответить из него нельзя. Откройте ${chat.app}."
+            russian -> "نوٹیفکیشن بند ہو چکا ہے — اس سے جواب نہیں دیا جا سکتا۔ ${chat.app} کھولیں۔"
             else -> "The notification is gone, so I can't reply from it. Open ${chat.app}."
         }
     }

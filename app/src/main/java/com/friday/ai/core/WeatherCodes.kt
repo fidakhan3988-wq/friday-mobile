@@ -51,8 +51,8 @@ object WeatherCodes {
 
         return if (russian) {
             buildString {
-                append("В $place сейчас $t°, $condition")
-                if (mentionFeels) append(", ощущается как $feels°")
+                if (russian) append("В $place сейчас $t°, $condition") else if (place.contains("Ташкент")) append("$place میں اب $t°، $condition") else append("In $place it is $t°, $condition")
+                if (mentionFeels) { if (russian) append(", ощущается как $feels°") else if (place.contains("Ташкент")) append("، محسوس ہوتا ہے $feels°") else append(", feels like $feels°") }
                 append(".")
             }
         } else {

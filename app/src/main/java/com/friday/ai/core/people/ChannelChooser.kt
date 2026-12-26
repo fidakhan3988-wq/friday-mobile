@@ -120,7 +120,7 @@ object ChannelChooser {
             Reason.NoMessengerAbroad -> when {
                 call && russian -> "мессенджеров нет, поэтому международный звонок"
                 call -> "no messenger installed, so an international call"
-                russian -> "мессенджеров нет, поэтому международное SMS"
+                russian -> "میسنجر نہیں ہے، اس لیے بین الاقوامی SMS"
                 else -> "no messenger installed, so an international SMS"
             }
         }

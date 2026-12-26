@@ -51,14 +51,14 @@ object ModeSteps {
                 val minutes = (s("seconds")?.toIntOrNull() ?: 0) / SECONDS_PER_MINUTE
                 say("$minutes منٹ کا ٹائمر", "a $minutes-minute timer")
             }
-            "open_app" -> say("открою ${s("name")}", "open ${s("name")}")
+            "open_app" -> say("${s("name")} کھول رہی ہوں", "open ${s("name")}")
             "weather" -> say("موسم بتاؤں گی", "tell the weather")
             "briefing" -> say("صبح کا خلاصہ", "the morning briefing")
             "read_messages" -> say("نئے پیغام پڑھوں گی", "read new messages")
-            "send_message" -> say("напишу ${s("contact")}: «${s("text").orEmpty()}»", "message ${s("contact")}: \"${s("text").orEmpty()}\"")
-            "call" -> say("позвоню ${s("contact")}", "call ${s("contact")}")
+            "send_message" -> say("${s("contact")} کو لکھوں گی: «${s("text").orEmpty()}»", "message ${s("contact")}: \"${s("text").orEmpty()}\"")
+            "call" -> say("${s("contact")} کو کال کروں گی", "call ${s("contact")}")
             "open_settings" -> say("открою настройки «${s("screen")}»", "open ${s("screen")} settings")
-            "find_nearby" -> say("найду рядом: ${s("query")}", "find nearby: ${s("query")}")
+            "find_nearby" -> say("قریب تلاش کروں گی: ${s("query")}", "find nearby: ${s("query")}")
             "web_search" -> say("найду в интернете: ${s("question")}", "look up: ${s("question")}")
             "create_note" -> say("заметка «${s("text")}»", "a note \"${s("text")}\"")
             "camera" -> say("کیمرہ کھولوں گی", "open the camera")
@@ -97,7 +97,7 @@ object ModeSteps {
         }
     }
 
-    /** All steps as one sentence: "включу «…» в Spotify, «Не беспокоить», яркость 10 %". */
+    /** تمام اقدامات ایک جملے میں: "Spotify میں «…» چلاؤں گی، «ڈسٹرب نہ کریں»، روشنی 10 فیصد"۔ */
     fun summary(steps: List<ActionEnvelope>, russian: Boolean): String =
         steps.joinToString(", ") { describe(it, russian) }
 

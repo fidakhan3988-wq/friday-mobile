@@ -52,7 +52,7 @@ class FridayAgent(
 
         /**
          * Tools whose own reply is the answer, word for word. A model retelling
-         * them once said "Сообщение отправлено" for a message that never left —
+         * them once said "پیام ارسال شد" for a message that never left —
          * the contact had not even been found. Their replies are already in the
          * user's language and say exactly what happened ("кого именно?",
          * "готово — нажмите «Отправить»"), so nothing is lost by not retelling.

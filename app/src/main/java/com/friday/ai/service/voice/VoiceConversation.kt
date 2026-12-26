@@ -377,7 +377,7 @@ internal fun sourceLabel(command: CommandResult, learned: Boolean, russian: Bool
     when {
         command is CommandResult.ChatMessage -> if (russian) "AI" else "AI"
         learned -> if (russian) "حکم · سیکھا ہوا" else "command · learned"
-        else -> if (russian) "команда" else "command"
+        else -> if (russian) "حکم" else "command"
     }
 
 /** What a spoken turn makes of an outcome that is not plain conversation. */
