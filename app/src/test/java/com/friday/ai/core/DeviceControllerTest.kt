@@ -73,7 +73,7 @@ class DeviceControllerTest {
         assertTrue(r.succeeded)
         // 15 steps: 25 % is step 4, which Android shows as 27 %.
         assertEquals(4, knobs.media.index)
-        assertEquals("Громкость 27%", r.message)
+        assertEquals("آواز 27 فیصد", r.message)
         undo(r)
         assertEquals(9, knobs.media.index)
         assertFalse(knobs.media.muted)
@@ -81,8 +81,8 @@ class DeviceControllerTest {
 
     @Test
     fun `set on a 15-step stream reports what the stream really holds`() {
-        val expected = mapOf(0 to (0 to "Звук медиа выключен"), 1 to (1 to "Громкость 7%"), 50 to (8 to "Громкость 53%"),
-            99 to (15 to "Громкость 100%"), 100 to (15 to "Громкость 100%"))
+        val expected = mapOf(0 to (0 to "میڈیا کی آواز بند کر دی"), 1 to (1 to "آواز 7 فیصد"), 50 to (8 to "آواز 53 فیصد"),
+            99 to (15 to "آواز 100 فیصد"), 100 to (15 to "آواز 100 فیصد"))
         expected.forEach { (asked, outcome) ->
             knobs.media.index = 9
             knobs.media.muted = false
@@ -98,7 +98,7 @@ class DeviceControllerTest {
         knobs.media.ignoreWrites = true
         val r = run(DeviceAction.VOLUME_SET, 100)
         assertFalse(r.succeeded)
-        assertEquals("Громкость не изменилась", r.message)
+        assertEquals("آواز نہیں بدلی", r.message)
         assertNull("nothing changed, nothing to undo", r.undo)
         // Already where asked: true without a change, and nothing to undo either.
         val same = run(DeviceAction.VOLUME_SET, 60)
@@ -113,7 +113,7 @@ class DeviceControllerTest {
         }
         val r = DeviceController(phone).apply(DeviceAction.VOLUME_SET, 100, russian = true)
         assertFalse(r.succeeded)
-        assertEquals("Получилось только 67% вместо 100%", r.message)
+        assertEquals("صرف 67 فیصد ہوا، 100 فیصد نہیں ہوا", r.message)
         // What did change can still be put back.
         undo(r)
         assertEquals(9, knobs.media.index)
@@ -121,27 +121,27 @@ class DeviceControllerTest {
 
     @Test
     fun `up and down move exactly one platform step and stop honestly at the ends`() {
-        assertEquals("Громкость 67%", run(DeviceAction.VOLUME_UP).message)
+        assertEquals("آواز 67 فیصد", run(DeviceAction.VOLUME_UP).message)
         assertEquals(10, knobs.media.index)
-        assertEquals("Громкость 60%", run(DeviceAction.VOLUME_DOWN).message)
+        assertEquals("آواز 60 فیصد", run(DeviceAction.VOLUME_DOWN).message)
         assertEquals(9, knobs.media.index)
 
         knobs.media.index = 15
         knobs.media.calls.clear()
         val top = run(DeviceAction.VOLUME_UP)
-        assertEquals("Громкость медиа уже на максимуме", top.message)
+        assertEquals("میڈیا کی آواز پہلے سے سب سے زیادہ ہے", top.message)
         assertNull(top.undo)
         assertFalse("no raise was sent at the top", "raise" in knobs.media.calls)
 
         knobs.media.index = 0
         knobs.media.muted = true
-        assertEquals("Звук медиа и так выключен", run(DeviceAction.VOLUME_DOWN).message)
+        assertEquals("میڈیا کی آواز پہلے سے بند ہے", run(DeviceAction.VOLUME_DOWN).message)
 
         knobs.media.index = 1
         knobs.media.muted = false
         val toZero = run(DeviceAction.VOLUME_DOWN)
         assertTrue("index 0 reads as muted, and that is the step asked for", toZero.succeeded)
-        assertEquals("Звук медиа выключен", toZero.message)
+        assertEquals("میڈیا کی آواز بند کر دی", toZero.message)
     }
 
     @Test
@@ -149,13 +149,13 @@ class DeviceControllerTest {
         knobs.media.index = 13 // 87 % of 15, the step nearest 85 %
         val muted = run(DeviceAction.MUTE)
         assertTrue(muted.succeeded)
-        assertEquals("Звук медиа выключен", muted.message)
+        assertEquals("میڈیا کی آواز بند کر دی", muted.message)
         assertEquals(13, knobs.media.index)
         assertTrue(knobs.media.muted)
 
         val back = run(DeviceAction.UNMUTE)
         assertTrue(back.succeeded)
-        assertEquals("Звук медиа включён, 87%", back.message)
+        assertEquals("میڈیا کی آواز چالو کر دی، 87 فیصد", back.message)
         assertEquals(13, knobs.media.index)
         assertFalse("no hard-coded 40 %", knobs.media.calls.any { it.startsWith("set") })
     }
@@ -165,15 +165,15 @@ class DeviceControllerTest {
         knobs.media.index = 0
         knobs.media.muted = true
         val r = run(DeviceAction.UNMUTE)
-        assertTrue(r.message, r.message.contains("громкость на нуле"))
+        assertTrue(r.message, r.message.contains("آواز صفر پر ہے"))
 
         knobs.media.muted = false
-        assertTrue(run(DeviceAction.UNMUTE).message.contains("громкость на нуле"))
+        assertTrue(run(DeviceAction.UNMUTE).message.contains("آواز صفر پر ہے"))
 
         // A build that lifts the stream to its first step says what it got.
         knobs.media.muted = true
         knobs.media.unmuteLiftsZero = true
-        assertEquals("Звук медиа включён, 7%", run(DeviceAction.UNMUTE).message)
+        assertEquals("میڈیا کی آواز چالو کر دی، 7 فیصد", run(DeviceAction.UNMUTE).message)
     }
 
     @Test
@@ -194,7 +194,7 @@ class DeviceControllerTest {
         listOf(DeviceAction.VOLUME_UP, DeviceAction.VOLUME_DOWN, DeviceAction.MUTE, DeviceAction.UNMUTE).forEach {
             val r = run(it)
             assertEquals(it.name, DeviceActionResult.Mode.FAILED, r.mode)
-            assertTrue(it.name, r.message.contains("фиксирована"))
+            assertTrue(it.name, r.message.contains("مقرر ہے"))
         }
         val set = run(DeviceAction.VOLUME_SET, 30)
         assertEquals(DeviceActionResult.Mode.FAILED, set.mode)
@@ -204,7 +204,7 @@ class DeviceControllerTest {
         knobs.media.ignoreWrites = true
         val mute = run(DeviceAction.MUTE)
         assertFalse(mute.succeeded)
-        assertEquals("Звук не выключился", mute.message)
+        assertEquals("آواز بند نہیں ہوئی", mute.message)
         assertNull(mute.undo)
 
         knobs.media.ignoreWrites = false
@@ -238,7 +238,7 @@ class DeviceControllerTest {
     @Test
     fun `during a call the reply says only media changed`() {
         knobs.media.duringCall = true
-        assertEquals("Громкость 53% (медиа; громкость разговора не менялась)", run(DeviceAction.VOLUME_SET, 50).message)
+        assertEquals("آواز 53 فیصد (میڈیا؛ کال کی آواز نہیں بدلی)", run(DeviceAction.VOLUME_SET, 50).message)
     }
 
     @Test
@@ -255,7 +255,7 @@ class DeviceControllerTest {
         knobs.dndState = true
         val r = run(DeviceAction.DND_ON)
         assertTrue(r.succeeded)
-        assertTrue(r.message.contains("уже"))
+        assertTrue(r.message.contains("پہلے سے"))
         assertNull(r.undo)
     }
 
@@ -280,7 +280,7 @@ class DeviceControllerTest {
         knobs.dndGranted = false
         val r = run(DeviceAction.RINGER_VIBRATE)
         assertTrue(r.succeeded)
-        assertEquals("Только вибрация", r.message)
+        assertEquals("صرف وائبریشن", r.message)
         undo(r)
         assertEquals(Ringer.NORMAL, knobs.ringerMode)
     }
@@ -316,7 +316,7 @@ class DeviceControllerTest {
     fun `wifi already in the asked state is said, no panel`() {
         val r = run(DeviceAction.WIFI_ON)
         assertTrue(r.succeeded)
-        assertEquals("Wi-Fi уже включён", r.message)
+        assertEquals("Wi-Fi پہلے سے چالو ہے", r.message)
         assertTrue(knobs.opened.isEmpty())
     }
 
@@ -327,7 +327,7 @@ class DeviceControllerTest {
         assertNull(r.verified)
         assertFalse(r.succeeded)
         assertEquals(listOf("WIFI"), knobs.opened)
-        assertTrue(r.message.contains("осталось выключить"))
+        assertTrue(r.message.contains("بند کرنا باقی ہے"))
     }
 
     @Test

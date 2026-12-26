@@ -168,8 +168,8 @@ class ModeEngineTest {
     fun `creating reads the steps back and saves them`() = runTest {
         compiled["включается spotify с грустными песнями"] = ModeCompiler.Result.Steps(sad, emptyList())
         val reply = say("Создай режим грусти. Это режим, где включается Spotify с грустными песнями.")!!
-        assertTrue(reply, reply.startsWith("Режим грусти: включу «грустные песни» в Spotify."))
-        assertTrue(reply.contains("«отмена»"))
+        assertTrue(reply, reply.startsWith("грусти موڈ: «грустные песни» Spotify میں چلاؤں گی۔"))
+        assertTrue(reply.contains("«منسوخ»"))
         assertEquals(1, dao.rows.value.size)
         assertTrue("creating must not run anything", ran.isEmpty())
     }
@@ -181,8 +181,8 @@ class ModeEngineTest {
         assertEquals(Ringer.SILENT, phone.ringerMode)
         assertTrue(phone.dndState)
         assertEquals(5, phone.brightness)
-        assertTrue(reply, reply.startsWith("Режим отдыха. Полностью беззвучно."))
-        assertTrue(reply.contains("Яркость 5%"))
+        assertTrue(reply, reply.startsWith("отдыха موڈ۔ مکمل خاموش."))
+        assertTrue(reply.contains("روشنی 5 فیصد"))
         assertTrue(store.all().single().active)
     }
 
@@ -194,7 +194,7 @@ class ModeEngineTest {
         assertEquals(Ringer.NORMAL, phone.ringerMode)
         assertFalse(phone.dndState)
         assertEquals(60, phone.brightness)
-        assertTrue(reply, reply.startsWith("Режим отдыха выключен."))
+        assertTrue(reply, reply.startsWith("отдыха موڈ بند ہے۔"))
         assertFalse(store.all().single().active)
     }
 
@@ -244,7 +244,7 @@ class ModeEngineTest {
     @Test
     fun `cancel right after creating removes the mode, later it does not`() = runTest {
         createRest()
-        assertEquals("Убрала режим отдыха. Опишите его ещё раз, по-другому.", say("нет, не так"))
+        assertEquals("отдыха موڈ ہٹا دیا۔ اسے دوبارہ، کسی اور طرح بتا دیں۔", say("нет, не так"))
         assertTrue(store.all().isEmpty())
 
         createRest()
@@ -263,7 +263,7 @@ class ModeEngineTest {
     @Test
     fun `a description the model can't use is said, nothing saved`() = runTest {
         val reply = say("создай режим хаоса: сделай что-нибудь")!!
-        assertTrue(reply.startsWith("Не поняла"))
+        assertTrue(reply.startsWith("سمجھ نہیں آئی"))
         assertTrue(store.all().isEmpty())
     }
 
@@ -276,12 +276,12 @@ class ModeEngineTest {
     fun `describe, list, delete`() = runTest {
         createRest()
         assertEquals(
-            "Режим отдыха: полностью беззвучно, «Не беспокоить», яркость 5 %. Сейчас выключен.",
+            "отдыха موڈ: مکمل خاموش, «ڈسٹرب نہ کریں», روشنی 5 فیصد. ابھی بند ہے۔",
             say("что делает режим отдыха")
         )
-        assertEquals("Ваши режимы: отдыха.", say("какие у меня режимы"))
-        assertEquals("Удалила режим отдыха.", say("удали режим отдыха"))
-        assertTrue(say("какие у меня режимы")!!.startsWith("Режимов пока нет"))
+        assertEquals("آپ کے موڈ یہ ہیں: отдыха۔", say("какие у меня режимы"))
+        assertEquals("отдыха موڈ مٹا دیا۔", say("удали режим отдыха"))
+        assertTrue(say("какие у меня режимы")!!.startsWith("ابھی کوئی موڈ نہیں ہے"))
     }
 
     @Test
@@ -291,7 +291,7 @@ class ModeEngineTest {
             listOf(envelope("phone_control", """{"target":"ringer","state":"vibrate"}""")), emptyList()
         )
         val reply = say("создай режим отдыха: только вибрация")!!
-        assertTrue(reply.startsWith("Обновила режим отдыха"))
+        assertTrue(reply.startsWith("отдыха موڈ بدل دیا"))
         assertEquals(1, store.all().size)
         assertEquals(1, store.all().single().steps.size)
     }
@@ -310,11 +310,11 @@ class ModeEngineTest {
         sayRouted("Создай режим грусти. Это режим, где включается Spotify с грустными песнями.")
         sayRouted("режим грусти")
         val reply = sayRouted("нет, включи lofi в spotify")!!
-        assertTrue(reply, reply.endsWith("Запомнить это для режима грусти вместо «включу «грустные песни» в Spotify»?"))
+        assertTrue(reply, reply.endsWith("کیا یہ грусти موڈ میں ««грустные песни» Spotify میں چلاؤں گی» کے بدلے یاد کر لوں؟"))
         assertTrue(ran.last() is CommandResult.PlayMedia)
 
         val yes = sayRouted("да")!!
-        assertTrue(yes, yes.startsWith("Запомнила."))
+        assertTrue(yes, yes.startsWith("یاد کر لیا۔"))
         val step = store.all().single().steps.single()
         assertEquals("lofi", (step.args["query"] as kotlinx.serialization.json.JsonPrimitive).content)
     }
@@ -324,9 +324,9 @@ class ModeEngineTest {
         compiled["включается spotify с грустными песнями"] = ModeCompiler.Result.Steps(sad, emptyList())
         sayRouted("Создай режим грусти. Это режим, где включается Spotify с грустными песнями.")
         sayRouted("режим грусти")
-        assertTrue(sayRouted("нет, включи не беспокоить")!!.endsWith("Добавить это в режим грусти?"))
+        assertTrue(sayRouted("нет, включи не беспокоить")!!.endsWith("کیا یہ грусти موڈ میں شامل کر دوں؟"))
         assertTrue(phone.dndState)
-        assertEquals("Хорошо, режим остаётся как был.", sayRouted("нет"))
+        assertEquals("ٹھیک ہے، موڈ ویسا ہی رہے گا۔", sayRouted("нет"))
         assertEquals(1, store.all().single().steps.size)
     }
 
@@ -345,7 +345,7 @@ class ModeEngineTest {
             listOf(envelope("set_alarm", """{"hour":8,"minute":0}""")), emptyList()
         )
         val reply = say("добавь в режим отдыха будильник на 8")!!
-        assertTrue(reply, reply.startsWith("Добавила в режим отдыха: будильник на 8:00."))
+        assertTrue(reply, reply.startsWith("отдыха موڈ میں شامل کر دیا: 8:00 پر الارم۔"))
         assertEquals(4, store.all().single().steps.size)
     }
 
@@ -353,9 +353,9 @@ class ModeEngineTest {
     fun `removing a step by what it sounds like`() = runTest {
         createRest()
         val reply = say("убери яркость из режима отдыха")!!
-        assertTrue(reply, reply.startsWith("Убрала из режима отдыха: яркость 5 %."))
+        assertTrue(reply, reply.startsWith("отдыха موڈ سے ہٹا دیا: روشنی 5 فیصد۔"))
         assertEquals(listOf("ringer", "dnd"), store.all().single().steps.map { (it.args["target"] as kotlinx.serialization.json.JsonPrimitive).content })
-        assertTrue(say("убери кофеварку из режима отдыха")!!.startsWith("В режиме отдыха такого нет."))
+        assertTrue(say("убери кофеварку из режима отдыха")!!.startsWith("отдыха موڈ میں ایسا کچھ نہیں ہے۔"))
     }
 
     @Test
