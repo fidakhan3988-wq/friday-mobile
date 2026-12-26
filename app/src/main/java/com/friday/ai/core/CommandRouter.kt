@@ -17,7 +17,7 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
     }
 
     private val openPatterns = listOf(
-        Regex("^(?:открой|открыть|запусти|запустить|open|launch|start)\\s+(.+)$", RegexOption.IGNORE_CASE)
+        Regex("^(?:открой|открыть|запусти|запустить|open|launch|start|کھولیں|کھولو)\s+(.+)$", RegexOption.IGNORE_CASE)
     )
 
     private val closePatterns = listOf(
@@ -38,29 +38,29 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
         Regex("(?:поставь таймер|таймер|засеки|set (?:a )?timer|timer)\\s+(?:на|for)?\\s*(\\d+)\\s*(?:сек(?:унд)?|sec(?:ond)?s?)", RegexOption.IGNORE_CASE)
     )
 
-    private val flashlightOff = Regex("(?:выключи|погаси|отключи|turn off)\\s+(?:фонарик|фонарь|flashlight|torch)", RegexOption.IGNORE_CASE)
-    private val flashlightOn = Regex("(?:включи|зажги|turn on)\\s+(?:фонарик|фонарь|flashlight|torch)", RegexOption.IGNORE_CASE)
+    private val flashlightOff = Regex("(?:выключи|погаси|отключи|turn off|بند کرو)\s+(?:фонарик|фонарь|flashlight|torch)", RegexOption.IGNORE_CASE)
+    private val flashlightOn = Regex("(?:включи|зажги|turn on|آن کرو|جلاؤ)\s+(?:фонарик|фонарь|flashlight|torch)", RegexOption.IGNORE_CASE)
 
     private val flashlightPatterns = listOf(
         Regex("toggle\\s+(?:фонарик|фонарь|flashlight|torch)", RegexOption.IGNORE_CASE),
         // Bare noun too: "фонарь" on its own was recognised but did nothing.
-        Regex("^(?:фонарик|фонарь|flashlight|torch)$", RegexOption.IGNORE_CASE)
+        Regex("^(?:фонарик|фонарь|flashlight|torch|ٹارچ)$", RegexOption.IGNORE_CASE)
     )
 
     // Camera, recorder and settings. `\p{L}` throughout, never `\w`: `\w` is
     // ASCII-only in Java regex and silently never matches a Russian ending.
     private val cameraWordPattern =
-        Regex("камер|camera|фотоаппарат", RegexOption.IGNORE_CASE)
+        Regex("камер|camera|фотоаппарат|کیمرہ", RegexOption.IGNORE_CASE)
 
     /** Capture asked for without naming the camera: "сфотографируй", "селфи". */
     private val bareCapturePattern = Regex(
-        "сфотографир|сделай\\s+фото|сними\\s+фото|сделай\\s+снимок|селфи|selfie|" +
+        "сфотографир|сделай\\s+фото|сними\\s+фото|сделай\\s+снимок|селфи|selfie|کیمرہ|تصویر|تصویر کھینچو|" +
             "запиши\\s+виде|сними\\s+виде|take\\s+a?\\s*photo|record\\s+a?\\s*video",
         RegexOption.IGNORE_CASE
     )
 
     private val videoPattern = Regex("виде|video|снимай", RegexOption.IGNORE_CASE)
-    private val selfiePattern = Regex("селфи|selfie|фронтал|front camera", RegexOption.IGNORE_CASE)
+    private val selfiePattern = Regex("селфи|selfie|фронтал|front camera|سیلفی", RegexOption.IGNORE_CASE)
     private val photoPattern = Regex(
         "фото|сфотографир|снимок|снимк|photo|picture|shot", RegexOption.IGNORE_CASE
     )
@@ -160,7 +160,7 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
     )
 
     private val briefPatterns = listOf(
-        Regex("^(?:сводка|утренняя сводка|briefing|brief|доброе утро|good morning)[?.!]*$", RegexOption.IGNORE_CASE),
+        Regex("^(?:сводка|утренняя сводка|briefing|brief|доброе утро|good morning|بریفنگ|صبح بخیر)[?.!]*$", RegexOption.IGNORE_CASE),
         Regex("^(?:что сегодня|расскажи про день|what'?s today)[?.!]*$", RegexOption.IGNORE_CASE)
     )
 
@@ -359,7 +359,7 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
 
     private fun stripDayWords(text: String): String = text
         .replace(
-            Regex("(?:на\\s+)?(?:сегодня|завтра|послезавтра|today|tomorrow|day after tomorrow)",
+            Regex("(?:на\\s+)?(?:сегодня|завтра|послезавтра|today|tomorrow|day after tomorrow|آج|کل|پرسوں)",)
                 RegexOption.IGNORE_CASE),
             " "
         )
@@ -451,13 +451,13 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
             volumeMinPattern.containsMatchIn(lower) -> CommandResult.DeviceControl(DeviceAction.VOLUME_SET, MIN_VOLUME)
 
             // "(?<!un)mute": "unmute" contains "mute" and used to mute.
-            lower.matches(Regex(".*(?:выключи звук|без звука|беззвучн\\p{L}*|(?<!un)mute|тише некуда).*")) ->
+            lower.matches(Regex(".*(?:выключи звук|без звука|беззвучн\p{L}*|(?<!un)mute|тише некуда|آواز کم کرو).*")) ->
                 CommandResult.DeviceControl(DeviceAction.MUTE)
 
-            lower.matches(Regex(".*(?:включи звук|unmute|верни звук).*")) ->
+            lower.matches(Regex(".*(?:включи звук|unmute|верни звук|آواز کھولو|آواز بلند کرو).*")) ->
                 CommandResult.DeviceControl(DeviceAction.UNMUTE)
 
-            mentionsVolume && (lower.contains("آواز بڑھاؤں گی") || lower.contains("прибав") ||
+            mentionsVolume && (lower.contains("آواز بڑھاؤں گی") || lower.contains("آواز بلند کرو") || lower.contains("прибав") ||
                 lower.contains("up") || lower.contains("увеличь")) ->
                 CommandResult.DeviceControl(DeviceAction.VOLUME_UP)
 
@@ -498,7 +498,7 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
         val cleaned = text
             .replace(
                 Regex(
-                    """(?:сегодня|завтра|послезавтра|today|tomorrow|day after tomorrow)""",
+                    """(?:сегодня|завтра|послезавтра|today|tomorrow|day after tomorrow|آج|کل|پرسوں)""",
                     RegexOption.IGNORE_CASE
                 ), " "
             )
@@ -532,8 +532,8 @@ class CommandRouter(private val now: () -> java.time.LocalDateTime = java.time.L
 private fun dayOffsetOf(text: String): Int {
     val lower = text.lowercase()
     return when {
-        lower.contains("послезавтра") || lower.contains("day after tomorrow") -> 2
-        lower.contains("завтра") || lower.contains("tomorrow") -> 1
+        lower.contains("послезавтра") || lower.contains("day after tomorrow") || lower.contains("پرسوں") -> 2
+        lower.contains("завтра") || lower.contains("tomorrow") || lower.contains("کل") -> 1
         else -> 0
     }
 }

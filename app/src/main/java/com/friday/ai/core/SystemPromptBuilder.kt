@@ -35,7 +35,7 @@ class SystemPromptBuilder(private val deviceContext: (() -> String)? = null) {
          * this, "поставь будильник в 8 утра" — a phrasing the alarm pattern
          * once missed — got "Будильник поставлен" and no alarm.
          */
-        const val ACTION_HONESTY = """You cannot operate the phone from this conversation. Alarms, timers, calls, messages, e-mail, calendar events, reminders, settings and apps are handled by Friday's command system before you are asked; if a request to DO one of these reaches you, it was NOT carried out. Never say an action is done, set or sent. Say in one short sentence that you could not do it this time and ask the user to say it again in other words — do not invent a phrasing for them. Questions about how something works ("как сделать будильник громче?") are not requests to act: answer them normally."""
+        const val ACTION_HONESTY = """You cannot operate the phone from this conversation. Alarms, timers, calls, messages, e-mail, calendar events, reminders, settings and apps are handled by Friday's command system before you are asked; if a request to DO one of these reaches you, it was NOT carried out. Never say an action is done, set or sent. Say in one short sentence that you could not do it this time and ask the user to say it again in other words — do not invent a phrasing for them. If the user speaks Urdu, reply in Urdu. Questions about how something works ("как сделать будильник громче?" or "الارم کیسے تیز کروں؟") are not requests to act: answer them normally."""
 
         /**
          * The same honesty, when the model has tools. It may now act, but

@@ -22,9 +22,9 @@ object OfflineCommands {
      */
     val GRAMMAR: List<String> = listOf(
         // torch
-        "включи фонарик", "выключи фонарик", "фонарик", "фонарь", "ٹارچ",
+        "включи фонарик", "выключи фонарик", "фонарик", "фонарь", "ٹارچ", "ٹارچ جلاؤ", "ٹارچ بند کرو",
         // volume
-        "آواز بڑھاؤں گی", "آواز گھٹاؤں گی", "выключи звук", "включи звук", "آواز بند کرو", "آواز کھولو",
+        "آواز بڑھاؤں گی", "آواز گھٹاؤں گی", "выключи звук", "включи звук", "آواز بند کرو", "آواز کھولو", "آواز بلند کرو", "آواز کم کرو",
         // Alarms and timers are deliberately absent: they are only meaningful
         // with a time ("будильник на 7:30"), and a closed grammar can't carry
         // arbitrary numbers. Recognising a bare "будильник" would look like it

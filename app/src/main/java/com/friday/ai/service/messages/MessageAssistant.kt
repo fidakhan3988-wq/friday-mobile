@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 /**
  * Something Friday should say unprompted — a call, a message.
  *
- * @param listenAfter keep the microphone open afterwards, so "ответь, что
+ * @param listenAfter keep the microphone open afterwards, so "ответь, что" or "جواب دیں کہ"
  *   еду" can follow a message without the wake word
  */
 data class Announcement(val text: String, val listenAfter: Boolean)
@@ -35,19 +35,19 @@ class Announcer {
 }
 
 /**
- * Reads chats out and answers them: "есть непрочитанные?", "что пишет мама",
- * "ответь маме, что буду через десять минут".
+ * Reads chats out and answers them: "есть непрочитанные?", "что пишет мама", "کوئی نیا پیغام ہے؟",
+ * "ответь маме, что буду через десять минут" or "ماں کو جواب دیں کہ میں دس منٹ میں آ رہا ہوں".
  *
  * Nothing is read out when it arrives: messages wait in memory until the
  * owner asks. Then Friday says who wrote and asks whose to read first; a
  * name in answer reads that chat — retold in a sentence or two when it is
  * long — and the rest are named again.
  *
- * A reply to the chat Friday has just read out goes at once ("ответь
+ * A reply to the chat Friday has just read out goes at once ("ответь" or "جواب دیں"
  * хорошо"): which chat is meant is beyond doubt, and the owner hears exactly
  * what was sent. Any other reply is read back before it goes — a misheard
  * word in a message sent in the user's name cannot be taken back. A reply to
- * someone with no recent chat is an e-mail reply, as "ответь Ивану" always was.
+ * someone with no recent chat is an e-mail reply, as "ответь Ивану" or "ایوان کو جواب دیں" always was.
  */
 class MessageAssistant(
     private val context: Context,
@@ -105,7 +105,7 @@ class MessageAssistant(
     }
 
     /**
-     * @param loose everything after "ответь" when no pause or "что" split a
+     * @param loose everything after "ответь" or "جواب دیں" when no pause or "что" split a
      *   name from the message — [who] is then only a guess
      */
     suspend fun reply(who: String?, text: String, russian: Boolean, loose: String? = null): String {
@@ -129,7 +129,7 @@ class MessageAssistant(
     }
 
     /**
-     * A yes or no to a pending reply, or a name in answer to "чьё прочитать
+     * A yes or no to a pending reply, or a name in answer to "чьё прочитать" or "کس کا پیغام پڑھوں"
      * первым?"; null when nothing is pending or [text] is neither.
      */
     suspend fun answerPending(text: String, russian: Boolean): String? =

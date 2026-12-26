@@ -127,7 +127,7 @@ object LockScreen {
             else -> {
                 val answer = CompletableDeferred<Boolean>()
                 _unlock.value = answer
-                if (!_visible.value) post(context, fullScreen = true, status = "Подтвердите разблокировку")
+                if (!_visible.value) post(context, fullScreen = true, status = if (russian) "Подтвердите разблокировку" else "ان لاک کرنے کی تصدیق کریں")
                 val unlocked = withTimeoutOrNull(UNLOCK_WAIT_MS) { answer.await() } == true
                 _unlock.compareAndSet(answer, null)
                 if (unlocked) Unlocker.Result.UNLOCKED else Unlocker.Result.STAYED_LOCKED

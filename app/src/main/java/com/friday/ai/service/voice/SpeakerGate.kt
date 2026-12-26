@@ -8,7 +8,10 @@ import com.friday.ai.service.SpeakerEmbedder
  * Decides whether the person speaking is the enrolled owner.
  *
  * Fails **open** throughout. With no profile, a model that will not load, or
- * audio too short to score ("стоп", "да"), the turn goes through: an
+ if (session.apiKey().isEmpty()) {
+    overlay.error("Groq کی چابی نہیں لگی، ترتیبات کھولیں", 3000)
+    return
+}
  * assistant that answers nobody is a far worse failure than one that
  * occasionally answers the wrong person.
  *

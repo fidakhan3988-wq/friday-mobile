@@ -34,7 +34,7 @@ class AndroidSms(private val context: Context) : SmsLine {
             context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY_MESSAGING)
 
     override suspend fun send(number: String, text: String): SmsLine.Result {
-        if (!canSend()) return SmsLine.Result.Failed("нет разрешения на отправку SMS")
+        if (!canSend()) return SmsLine.Result.Failed(if (russian) "нет разрешения на отправку SMS" else "SMS بھیجنے کی اجازت نہیں ہے")
         val manager = smsManager()
         val parts = manager.divideMessage(text)
         val action = "com.friday.ai.SMS_SENT." + UUID.randomUUID()
@@ -79,6 +79,7 @@ class AndroidSms(private val context: Context) : SmsLine {
 
     private fun reason(code: Int): String = when (code) {
         SmsManager.RESULT_ERROR_NO_SERVICE -> "нет сети"
+SmsManager.RESULT_ERROR_NO_SERVICE_UR -> "نیٹ ورک نہیں ہے"
         SmsManager.RESULT_ERROR_RADIO_OFF -> "мобильная связь выключена"
         SmsManager.RESULT_ERROR_NULL_PDU, SmsManager.RESULT_ERROR_GENERIC_FAILURE -> "оператор не принял сообщение"
         else -> "ошибка $code"

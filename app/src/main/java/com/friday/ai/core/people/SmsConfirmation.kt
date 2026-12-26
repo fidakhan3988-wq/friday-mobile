@@ -26,7 +26,7 @@ interface SmsLine {
  * cheap to fix before and impossible after. So the text and the person are
  * read back, a yes sends, a no cancels, and anything else drops the draft —
  * بعد میں کسی اور سیاق و سباق میں کہا گیا "ہاں" اسے کبھی نہیں بھیج سکتا۔ جواب کہتا ہے
- * "отправлено" only when Android reports the message sent.
+ * "SMS для «Firdavs Gettysburg» отправлено." only when Android reports the message sent.
  */
 class SmsConfirmation(
     private val line: SmsLine,

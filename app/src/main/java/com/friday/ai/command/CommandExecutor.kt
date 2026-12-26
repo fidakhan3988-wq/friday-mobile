@@ -69,6 +69,7 @@ class CommandExecutor(
     companion object {
         private const val TAG = "CommandExecutor"
         private const val FAILED_RU = "Не получилось: "
+private const val FAILED_UR = "کے موسم کی معلومات نہیں مل سکیں"
         private const val FAILED_EN = "Couldn't do that: "
 
         /** Whether [reply] is this executor's report of a command that threw. */
